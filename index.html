@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design School — Learn Graphic Design From Zero</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   RESET + TOKENS
+══════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0b0a; --surface:#161412; --panel:#1e1b18; --card:#252119;
+  --border:#302c27; --border2:#403b34;
+  --text:#f0ebe2; --text2:#b8b0a4; --text3:#7a7068;
+  --accent:#e84f2b; --gold:#d4a017; --mint:#1db87a; --sky:#3b9eff; --violet:#9b72f0;
+  --lesson-bg:#f7f3ed; --lesson-text:#1a1714; --lesson-muted:#6b6258;
+  --phase1:#e84f2b; --phase2:#d4a017; --phase3:#1db87a; --phase4:#9b72f0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;overflow-x:hidden}
+button{font-family:'Outfit',sans-serif;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* ══════════════════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════════════════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ══════════════════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════════════ */
+.app{display:flex;min-height:100vh}
+
+/* ─── SIDEBAR ─────────────────────────────────────── */
+.sidebar{
+  width:280px;flex-shrink:0;background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;height:100vh;
+  overflow-y:auto;z-index:100;
+  transition:transform 0.3s ease;
+}
+.sidebar-logo{
+  padding:24px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.logo-gem{
+  width:34px;height:34px;background:var(--accent);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.logo-name{font-size:15px;font-weight:700;letter-spacing:0.02em}
+.logo-tagline{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase}
+
+.sidebar-progress{padding:14px 20px;border-bottom:1px solid var(--border);flex-shrink:0}
+.progress-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;display:flex;justify-content:space-between}
+.progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:2px;transition:width 0.5s ease;width:0%}
+
+.sidebar-nav{flex:1;padding:8px 0 24px}
+.phase-header{
+  padding:14px 20px 6px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:0.18em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+.phase-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 20px;cursor:pointer;
+  font-size:13px;font-weight:500;color:var(--text2);
+  transition:all 0.15s;border-left:2px solid transparent;
+  position:relative;
+}
+.nav-item:hover{background:var(--panel);color:var(--text)}
+.nav-item.active{background:var(--panel);color:var(--text);border-left-color:var(--accent)}
+.nav-item.done .nav-check{opacity:1}
+.nav-check{
+  width:16px;height:16px;border-radius:50%;
+  border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;flex-shrink:0;margin-left:auto;
+  opacity:0;transition:opacity 0.3s;
+}
+.nav-item.done .nav-check{opacity:1;background:var(--mint);border-color:var(--mint);color:#000}
+.nav-num{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  width:18px;flex-shrink:0;color:var(--text3);
+}
+
+/* ─── MAIN ────────────────────────────────────────── */
+.main{margin-left:280px;flex:1;min-height:100vh}
+
+/* ─── HERO ────────────────────────────────────────── */
+#screen-home{display:block}
+.hero{
+  min-height:100vh;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  justify-content:center;padding:80px 60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 20%,rgba(232,79,43,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%,rgba(212,160,23,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:24px;display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--accent)}
+.hero-h1{
+  font-family:'Fraunces',serif;font-size:clamp(52px,7vw,96px);
+  font-weight:900;line-height:1.0;margin-bottom:20px;
+}
+.hero-h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{
+  font-size:18px;color:var(--text2);max-width:520px;
+  line-height:1.75;margin-bottom:52px;font-weight:400;
+}
+.hero-phases{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:52px}
+.phase-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:4px;padding:10px 16px;font-size:13px;
+}
+.phase-pill-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:white;
+  font-size:15px;font-weight:700;letter-spacing:0.04em;
+  padding:16px 36px;border-radius:4px;border:none;
+  transition:all 0.2s;cursor:pointer;
+}
+.hero-cta:hover{background:#d03a18;transform:translateY(-1px)}
+.hero-stats{
+  display:flex;gap:40px;margin-top:64px;padding-top:40px;
+  border-top:1px solid var(--border);
+}
+.stat{font-family:'Fraunces',serif}
+.stat-num{font-size:36px;font-weight:900;color:var(--text);line-height:1}
+.stat-label{font-size:12px;color:var(--text3);margin-top:4px;font-family:'Outfit',sans-serif}
+
+/* ══════════════════════════════════════════════════════
+   LESSON SCREEN
+══════════════════════════════════════════════════════ */
+.lesson-screen{display:none;min-height:100vh}
+.lesson-screen.active{display:block}
+
+.lesson-topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(12,11,10,0.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.lesson-topbar-left{display:flex;align-items:center;gap:16px}
+.breadcrumb{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase}
+.lesson-phase-badge{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;
+  text-transform:uppercase;padding:3px 10px;border-radius:2px;
+}
+.lesson-nav-btns{display:flex;gap:8px}
+.topbar-btn{
+  background:var(--panel);border:1px solid var(--border);color:var(--text2);
+  font-size:12px;padding:6px 14px;border-radius:3px;transition:all 0.2s;
+}
+.topbar-btn:hover{border-color:var(--border2);color:var(--text)}
+.topbar-btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.topbar-btn.primary:hover{background:#d03a18}
+
+.lesson-body{max-width:960px;margin:0 auto;padding:48px 40px 80px}
+
+/* Lesson header */
+.lesson-header{margin-bottom:48px}
+.lesson-phase-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;
+  text-transform:uppercase;margin-bottom:10px;display:block;
+}
+.lesson-title{
+  font-family:'Fraunces',serif;font-size:clamp(36px,5vw,60px);
+  font-weight:900;line-height:1.05;margin-bottom:14px;
+}
+.lesson-subtitle{font-size:17px;color:var(--text2);max-width:600px;line-height:1.75}
+
+/* Section titles */
+.section-title{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--text3);margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Theory block */
+.theory-block{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:6px;padding:32px;margin-bottom:40px;
+}
+.theory-text{font-size:15px;line-height:1.85;color:var(--text2);margin-bottom:20px}
+.theory-text strong{color:var(--text);font-weight:600}
+.theory-text:last-child{margin-bottom:0}
+.theory-rule{
+  background:var(--card);border-left:3px solid var(--gold);
+  border-radius:0 4px 4px 0;padding:14px 18px;margin:16px 0;
+  font-size:14px;line-height:1.7;color:var(--text2);
+}
+.theory-rule strong{color:var(--gold)}
+
+/* Demo canvas */
+.demo-container{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;margin-bottom:40px;
+}
+.demo-header{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.demo-title-text{font-size:13px;font-weight:600}
+.demo-toggle-btn{
+  font-size:11px;font-weight:600;padding:5px 14px;border-radius:3px;
+  border:1px solid var(--border);background:var(--card);color:var(--text2);
+  transition:all 0.2s;letter-spacing:0.05em;
+}
+.demo-toggle-btn:hover{border-color:var(--border2);color:var(--text)}
+.demo-toggle-btn.active-bad{background:rgba(232,79,43,0.15);border-color:#e84f2b;color:#e84f2b}
+.demo-toggle-btn.active-good{background:rgba(29,184,122,0.15);border-color:#1db87a;color:#1db87a}
+.demo-canvas{padding:32px;background:var(--card)}
+.demo-split{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.demo-half{padding:32px;background:var(--card);position:relative}
+.demo-half-label{
+  position:absolute;top:12px;right:12px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;
+  text-transform:uppercase;padding:3px 8px;border-radius:2px;
+}
+.label-bad{background:rgba(232,79,43,0.2);color:#e84f2b}
+.label-good{background:rgba(29,184,122,0.2);color:#1db87a}
+
+/* Annotation system */
+.annotated{position:relative}
+.ann-dot{
+  position:absolute;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;cursor:pointer;z-index:10;
+  border:2px solid rgba(255,255,255,0.3);
+  transition:transform 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.4);
+}
+.ann-dot:hover{transform:scale(1.15)}
+.ann-panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:6px;padding:20px;margin-top:16px;
+  display:none;
+}
+.ann-panel.show{display:block;animation:fadeIn 0.25s ease}
+.ann-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.ann-item:last-child{border-bottom:none;padding-bottom:0}
+.ann-num{
+  width:22px;height:22px;border-radius:50%;background:var(--accent);
+  color:white;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px;
+}
+.ann-content{}
+.ann-what{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.ann-why{font-size:12px;color:var(--text2);line-height:1.65}
+.ann-why em{color:var(--gold);font-style:normal;font-weight:600}
+
+/* Practice block */
+.practice-block{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;margin-bottom:40px;
+}
+.practice-header{
+  background:linear-gradient(135deg,rgba(59,158,255,0.12),rgba(155,114,240,0.08));
+  border-bottom:1px solid var(--border);padding:20px 24px;
+  display:flex;align-items:flex-start;gap:14px;
+}
+.practice-icon{font-size:24px;margin-top:2px}
+.practice-brief-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--sky);margin-bottom:4px;display:block;
+}
+.practice-title{font-size:16px;font-weight:700;margin-bottom:6px}
+.practice-desc{font-size:13px;color:var(--text2);line-height:1.7}
+.practice-constraints{
+  padding:16px 24px;border-bottom:1px solid var(--border);
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.constraint-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;
+  background:var(--card);border:1px solid var(--border);
+  padding:4px 10px;border-radius:2px;color:var(--text2);
+}
+.practice-work-area{padding:24px;background:var(--card)}
+.practice-prompt{
+  font-size:14px;color:var(--text2);line-height:1.75;
+  border-left:3px solid var(--sky);padding-left:16px;margin-bottom:20px;
+}
+.reveal-btn{
+  background:none;border:1px solid var(--gold);color:var(--gold);
+  font-size:13px;font-weight:600;padding:10px 22px;border-radius:4px;
+  display:flex;align-items:center;gap:8px;transition:all 0.2s;letter-spacing:0.03em;
+}
+.reveal-btn:hover{background:rgba(212,160,23,0.12)}
+.solution-block{display:none;margin-top:24px;border-top:1px solid var(--border);padding-top:24px}
+.solution-block.show{display:block;animation:fadeIn 0.4s ease}
+.solution-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;
+}
+
+/* Complete button */
+.complete-lesson-btn{
+  width:100%;background:var(--mint);color:#000;font-weight:700;font-size:15px;
+  border:none;border-radius:4px;padding:16px;margin-top:16px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all 0.2s;letter-spacing:0.03em;
+}
+.complete-lesson-btn:hover{background:#16a066}
+.complete-lesson-btn.done{background:var(--border);color:var(--text3);pointer-events:none}
+
+/* ══════════════════════════════════════════════════════
+   MINI DESIGN COMPONENTS (for examples)
+══════════════════════════════════════════════════════ */
+/* These render actual design mockups inside lesson canvases */
+.mockup{font-family:'Outfit',sans-serif;border-radius:4px;overflow:hidden}
+
+/* Poster */
+.poster{
+  width:200px;height:280px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:24px 20px;position:relative;
+}
+/* Business card */
+.bcard{
+  width:340px;height:200px;display:flex;flex-direction:column;
+  justify-content:space-between;padding:28px;position:relative;
+}
+/* Social post */
+.social{
+  width:240px;height:240px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:24px;
+}
+/* Info card */
+.infocard{width:300px;padding:24px;background:white;color:#1a1714}
+/* Magazine */
+.mag-layout{display:flex;gap:0;width:100%}
+.mag-img{background:#ddd;flex:1;min-height:220px}
+.mag-text-col{flex:1;padding:24px;background:white;color:#1a1714}
+
+/* ══════════════════════════════════════════════════════
+   ADVANCED CHALLENGE SCREEN
+══════════════════════════════════════════════════════ */
+#screen-challenge .lesson-body{max-width:960px}
+.challenge-generator{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;margin-bottom:40px;
+}
+.challenge-gen-header{
+  background:linear-gradient(135deg,rgba(155,114,240,0.15),rgba(232,79,43,0.08));
+  padding:24px;border-bottom:1px solid var(--border);
+}
+.gen-title{font-family:'Fraunces',serif;font-size:24px;font-weight:700;margin-bottom:6px}
+.gen-sub{font-size:13px;color:var(--text2)}
+.gen-body{padding:24px}
+.challenge-principles-display{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;min-height:44px;
+  align-items:center;
+}
+.ch-pill{
+  padding:6px 14px;border-radius:3px;font-size:13px;font-weight:600;
+  animation:popIn 0.3s ease both;
+}
+.generate-btn{
+  background:var(--violet);color:white;font-weight:700;font-size:14px;
+  border:none;border-radius:4px;padding:12px 28px;transition:all 0.2s;
+  letter-spacing:0.04em;display:flex;align-items:center;gap:8px;
+}
+.generate-btn:hover{background:#8a5ae0}
+.challenge-brief-area{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:20px;margin-top:20px;display:none;
+}
+.challenge-brief-area.show{display:block;animation:fadeIn 0.4s ease}
+.challenge-number{
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-size:72px;font-weight:900;
+  color:var(--text3);opacity:0.2;position:absolute;right:24px;top:50%;
+  transform:translateY(-50%);line-height:1;pointer-events:none;
+}
+
+/* ══════════════════════════════════════════════════════
+   GRID: CURRICULUM MAP
+══════════════════════════════════════════════════════ */
+#screen-home .curriculum-section{
+  padding:48px 60px 80px;
+}
+.curriculum-section h2{
+  font-family:'Fraunces',serif;font-size:clamp(28px,4vw,40px);
+  font-weight:700;margin-bottom:8px;
+}
+.curriculum-section .section-desc{
+  font-size:15px;color:var(--text2);margin-bottom:32px;max-width:600px;line-height:1.7;
+}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:48px}
+.lesson-card{
+  background:var(--surface);padding:24px;cursor:pointer;
+  transition:all 0.2s;position:relative;overflow:hidden;
+}
+.lesson-card:hover{background:var(--panel)}
+.lesson-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.lesson-card:hover::before{transform:scaleX(1)}
+.lc-phase1::before{background:var(--phase1)}
+.lc-phase2::before{background:var(--phase2)}
+.lc-phase3::before{background:var(--phase3)}
+.lc-phase4::before{background:var(--phase4)}
+.lc-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:0.12em;margin-bottom:10px}
+.lc-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.lc-sub{font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.5}
+.lc-tag{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;
+}
+.tag-p1{background:rgba(232,79,43,0.15);color:#e84f2b}
+.tag-p2{background:rgba(212,160,23,0.15);color:#d4a017}
+.tag-p3{background:rgba(29,184,122,0.15);color:#1db87a}
+.tag-p4{background:rgba(155,114,240,0.15);color:#9b72f0}
+.lc-done-badge{
+  position:absolute;top:14px;right:14px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--mint);display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:#000;opacity:0;transition:opacity 0.3s;
+}
+.lesson-card.done .lc-done-badge{opacity:1}
+
+/* ══════════════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════════════ */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+
+.lesson-screen.active .lesson-body>*{animation:fadeIn 0.5s ease both}
+.lesson-screen.active .lesson-body>*:nth-child(2){animation-delay:0.08s}
+.lesson-screen.active .lesson-body>*:nth-child(3){animation-delay:0.14s}
+.lesson-screen.active .lesson-body>*:nth-child(4){animation-delay:0.20s}
+.lesson-screen.active .lesson-body>*:nth-child(5){animation-delay:0.26s}
+.lesson-screen.active .lesson-body>*:nth-child(6){animation-delay:0.32s}
+
+/* ══════════════════════════════════════════════════════
+   SPECIFIC DESIGN EXAMPLES (CSS-only mockups)
+══════════════════════════════════════════════════════ */
+
+/* Balance examples */
+.balance-sym{display:flex;justify-content:center;padding:32px;background:#f7f3ed;gap:32px;align-items:center}
+.balance-asym{display:flex;padding:0;background:#1a1714;align-items:stretch;overflow:hidden}
+.b-sym-block{width:80px;height:80px;border-radius:4px}
+.b-asym-big{background:#e84f2b;flex:1.8;min-height:200px;display:flex;align-items:center;justify-content:center}
+.b-asym-small{flex:1;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+
+/* Contrast examples */
+.contrast-bad{background:#e8e5e0;padding:32px;text-align:center;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.contrast-good{background:#1a1714;padding:32px;text-align:center;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+
+/* Alignment examples */
+.align-bad{background:#f7f3ed;padding:32px;min-height:180px;position:relative;color:#1a1714}
+.align-good{background:#f7f3ed;padding:32px;min-height:180px;color:#1a1714}
+.align-el{position:absolute;background:#e84f2b;color:white;padding:6px 12px;font-size:12px;font-weight:600;border-radius:2px}
+
+/* Proximity examples */
+.prox-bad{background:#f7f3ed;padding:32px;color:#1a1714;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.prox-good{background:#f7f3ed;padding:32px;color:#1a1714}
+.prox-group{border:1px solid #d8d0c6;padding:12px 14px;border-radius:4px;margin-bottom:10px}
+
+/* Repetition */
+.rep-bad{display:flex;gap:8px;padding:24px;background:#f7f3ed;flex-wrap:wrap}
+.rep-good{display:flex;gap:8px;padding:24px;background:#f7f3ed;flex-wrap:wrap}
+.rep-card{padding:14px;border-radius:4px;font-size:12px;width:120px}
+
+/* Hierarchy */
+.hier-flat{background:#f7f3ed;padding:32px;color:#1a1714}
+.hier-structured{background:#f7f3ed;padding:32px;color:#1a1714}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════ */
+.mob-toggle{
+  display:none;position:fixed;bottom:24px;right:24px;z-index:200;
+  width:48px;height:48px;background:var(--accent);border:none;
+  border-radius:50%;font-size:20px;color:white;
+  box-shadow:0 4px 16px rgba(0,0,0,0.4);
+}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.mob-open{transform:translateX(0)}
+  .main{margin-left:0}
+  .mob-toggle{display:flex;align-items:center;justify-content:center}
+  .hero{padding:60px 32px}
+  .lesson-body{padding:32px 24px 60px}
+  .demo-split{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+  #screen-home .curriculum-section{padding:32px 24px 60px}
+}
+
+/* ══════════════════════════════════════════════════════
+   UTILITY
+══════════════════════════════════════════════════════ */
+.flex-center{display:flex;align-items:center;justify-content:center}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.gap-8{gap:8px}
+.mt-8{margin-top:8px}
+.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}
+.mono{font-family:'JetBrains Mono',monospace}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-gem">✦</div>
+    <div>
+      <div class="logo-name">Design School</div>
+      <div class="logo-tagline">From Zero to Designer</div>
+    </div>
+  </div>
+  <div class="sidebar-progress">
+    <div class="progress-label">
+      <span>Your Progress</span>
+      <span id="progress-text">0 / 22</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav">
+    <!-- Populated by JS -->
+  </nav>
+</aside>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main class="main">
+
+<!-- HOME SCREEN -->
+<div id="screen-home">
+  <section class="hero">
+    <div class="hero-eyebrow">Complete Design Curriculum</div>
+    <h1 class="hero-h1">Learn Graphic Design<br>from <em>First Principles</em></h1>
+    <p class="hero-sub">A structured, hands-on curriculum that takes you from absolute beginner to confident designer — one principle at a time, with real examples, live exercises, and hidden solutions to learn from.</p>
+    <div class="hero-phases">
+      <div class="phase-pill"><div class="phase-pill-dot" style="background:var(--phase1)"></div>Phase 1: Solo Principles</div>
+      <div class="phase-pill"><div class="phase-pill-dot" style="background:var(--phase2)"></div>Phase 2: Combining Two</div>
+      <div class="phase-pill"><div class="phase-pill-dot" style="background:var(--phase3)"></div>Phase 3: Three Together</div>
+      <div class="phase-pill"><div class="phase-pill-dot" style="background:var(--phase4)"></div>Phase 4: Advanced Challenges</div>
+    </div>
+    <button class="hero-cta" onclick="showLesson('L01')">Start Learning Now →</button>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">22</div><div class="stat-label">Total Lessons</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Core Principles</div></div>
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Practice Exercises</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Random Challenges</div></div>
+    </div>
+  </section>
+
+  <section class="curriculum-section">
+    <h2>Full Curriculum</h2>
+    <p class="section-desc">Click any lesson to jump in. We recommend following the order — each lesson builds on the previous one.</p>
+
+    <div class="section-title" style="color:#e84f2b">Phase 1 — One Principle at a Time</div>
+    <div class="lesson-grid" id="grid-phase1"></div>
+
+    <div class="section-title" style="color:#d4a017">Phase 2 — Combine Two Principles</div>
+    <div class="lesson-grid" id="grid-phase2"></div>
+
+    <div class="section-title" style="color:#1db87a">Phase 3 — Three Principles Together</div>
+    <div class="lesson-grid" id="grid-phase3"></div>
+
+    <div class="section-title" style="color:#9b72f0">Phase 4 — Advanced Challenges</div>
+    <div class="lesson-grid" id="grid-phase4"></div>
+  </section>
+</div>
+
+<!-- LESSON SCREENS — populated by JS -->
+<div id="lesson-container"></div>
+
+</main>
+</div>
+
+<!-- Mobile toggle -->
+<button class="mob-toggle" onclick="toggleSidebar()">☰</button>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   CURRICULUM DATA
+═══════════════════════════════════════════════════════════════════ */
+const CURRICULUM = [
+  /* ── PHASE 1: SOLO PRINCIPLES ── */
+  {
+    id:'L01', phase:1, num:'01', title:'Balance',
+    subtitle:'How to distribute visual weight so nothing feels lopsided',
+    tag:'Solo Principle',
+    theory:`
+      <p class="theory-text"><strong>Balance</strong> is about how visual elements are distributed across your design. Every element — a photo, a text block, a shape — has a visual weight. Heavy things (dark, large, complex) feel heavier than light things (pale, small, simple).</p>
+      <p class="theory-text">There are two kinds of balance:</p>
+      <div class="theory-rule"><strong>Symmetrical Balance:</strong> Mirror both sides. Formal, stable, trustworthy. Used in logos, certificates, wedding invitations — anywhere authority or tradition matters.</div>
+      <div class="theory-rule"><strong>Asymmetrical Balance:</strong> Unequal sides that still feel balanced because weights cancel out. A large pale shape can balance a small dark shape. Dynamic, modern, interesting.</div>
+      <p class="theory-text">The goal is never to make things identical — it's to make the whole design feel <strong>visually stable</strong> when your eye scans it.</p>
+    `,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ No Balance — Feels unstable',
+          html:`<div style="background:#f7f3ed;padding:32px;min-height:220px;color:#1a1714;position:relative">
+            <div style="font-size:32px;font-weight:900;font-family:'Fraunces',serif;margin-bottom:8px">BIG HEADLINE</div>
+            <div style="font-size:13px;color:#6b6258;margin-bottom:8px">A short tagline here</div>
+            <div style="position:absolute;bottom:20px;right:20px;width:120px;height:120px;background:#e84f2b;border-radius:50%"></div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ Asymmetric Balance — Stable & dynamic',
+          html:`<div style="background:#1a1714;min-height:220px;display:flex;overflow:hidden">
+            <div style="background:#e84f2b;width:48%;display:flex;align-items:center;justify-content:center;padding:24px">
+              <div style="font-size:52px;font-weight:900;color:white;line-height:1;text-align:center;font-family:'Fraunces',serif">BIG</div>
+            </div>
+            <div style="flex:1;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+              <div style="font-size:13px;font-weight:700;color:#f0ebe2">Headline Text</div>
+              <div style="font-size:11px;color:#7a7068;line-height:1.6">The large red block on the left is balanced by the cluster of text elements on the right.</div>
+              <div style="display:flex;gap:6px;margin-top:4px">
+                <div style="width:32px;height:4px;background:#e84f2b;border-radius:2px"></div>
+                <div style="width:48px;height:4px;background:#302c27;border-radius:2px"></div>
+                <div style="width:24px;height:4px;background:#302c27;border-radius:2px"></div>
+              </div>
+            </div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Large Red Block (left side)',why:'This single heavy element occupies the left half. Its <em>visual weight</em> is enormous — dark, bold, large. We need the right side to counterbalance it.'},
+          {num:2,what:'Text Cluster (right side)',why:'Three text items + colored bars on the right side collectively match the weight of the red block. Many small elements can balance one large one.'},
+          {num:3,what:'No centred layout needed',why:'Asymmetric balance is MORE dynamic than centering everything. The tension between left and right creates visual energy.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Balance a Magazine Spread',
+      brief:'You have a large photo (left side) and a headline + body text (right side). Make the spread feel balanced.',
+      constraints:['Only balance — no other principles yet','Use visual weight, not symmetry','Both sides must feel stable together'],
+      prompt:'Your client has a full-page magazine ad. The left half has a large, dark product photo. The right side needs a headline, two lines of body text, and a CTA button. How do you arrange the right side so the spread feels balanced? Think about: font size, spacing, a colored element to add weight.',
+      solution:`<div style="display:flex;background:#1a1714;min-height:200px;overflow:hidden;border-radius:4px">
+        <div style="flex:1;background:linear-gradient(135deg,#2d1b0e,#1a1714);display:flex;align-items:center;justify-content:center;padding:24px">
+          <div style="width:100%;height:160px;background:#302c27;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#7a7068;font-size:12px;font-family:'JetBrains Mono',monospace">[ PRODUCT PHOTO ]</div>
+        </div>
+        <div style="width:1px;background:#302c27"></div>
+        <div style="flex:1;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:12px">
+          <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:#f0ebe2;line-height:1.1">Crafted for<br>Perfection</div>
+          <div style="width:40px;height:3px;background:#e84f2b"></div>
+          <div style="font-size:12px;color:#b8b0a4;line-height:1.7">Two lines of supporting body text that add texture and context to the headline above.</div>
+          <div style="margin-top:8px;background:#e84f2b;color:white;font-size:11px;font-weight:700;padding:10px 18px;border-radius:3px;display:inline-block;letter-spacing:0.08em;align-self:flex-start">SHOP NOW →</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--card);border-radius:4px;font-size:12px;color:var(--text2);line-height:1.7">
+        <strong style="color:var(--gold)">Why it works:</strong> The dark photo (very heavy) is balanced on the right by: a large bold headline + a colored separator bar + body text + a red CTA button. The CTA's red color borrows visual weight from the dark left side, creating a bridge between the two halves.
+      </div>`
+    }
+  },
+  {
+    id:'L02', phase:1, num:'02', title:'Contrast',
+    subtitle:'Make differences dramatic so important things stand out',
+    tag:'Solo Principle',
+    theory:`
+      <p class="theory-text"><strong>Contrast</strong> is the most powerful tool in graphic design. It means creating clear differences between elements so the important things stand out and the eye knows what to look at.</p>
+      <p class="theory-text">Contrast can happen in many ways:</p>
+      <div class="theory-rule"><strong>Size Contrast:</strong> Large vs. small — a huge headline next to small body text.</div>
+      <div class="theory-rule"><strong>Color Contrast:</strong> Dark vs. light, warm vs. cool — white text on a dark background.</div>
+      <div class="theory-rule"><strong>Weight Contrast:</strong> Bold vs. thin — a heavy typeface next to a light one.</div>
+      <div class="theory-rule"><strong>Shape Contrast:</strong> Round vs. angular — a circle logo in a grid of rectangles.</div>
+      <p class="theory-text">The fundamental rule: <strong>If two elements are almost the same, make them exactly the same — or make them very different.</strong> The in-between zone creates visual conflict, not harmony.</p>
+    `,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ Low Contrast — Impossible to read',
+          html:`<div class="contrast-bad" style="background:#e8e5e0;padding:32px;text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+            <div style="font-size:11px;color:#bbb9b5;letter-spacing:0.15em;font-family:'JetBrains Mono',monospace">COMPANY NAME</div>
+            <div style="font-size:22px;font-weight:600;color:#ccc9c4">Our New Product</div>
+            <div style="font-size:12px;color:#d0cdc8;line-height:1.6">Description text that blends<br>completely into the background</div>
+            <div style="background:#d4d0cb;color:#bfbcb7;padding:8px 20px;font-size:11px;border-radius:3px;margin-top:6px;font-weight:600">Learn More</div>
+            <div style="margin-top:8px;font-size:9px;color:#c8c4be;font-family:'JetBrains Mono',monospace">Contrast Ratio: ~1.4:1 — FAILS</div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ High Contrast — Instantly readable',
+          html:`<div style="background:#0d0c0b;padding:32px;text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+            <div style="font-size:11px;color:#d4a017;letter-spacing:0.15em;font-family:'JetBrains Mono',monospace">COMPANY NAME</div>
+            <div style="font-size:22px;font-weight:900;color:#f0ebe2;font-family:'Fraunces',serif">Our New Product</div>
+            <div style="font-size:12px;color:#b8b0a4;line-height:1.6">Description text that is<br>perfectly readable and clear</div>
+            <div style="background:#e84f2b;color:white;padding:8px 20px;font-size:11px;border-radius:3px;margin-top:6px;font-weight:700;letter-spacing:0.08em">LEARN MORE →</div>
+            <div style="margin-top:8px;font-size:9px;color:#7a7068;font-family:'JetBrains Mono',monospace">Contrast Ratio: ~15:1 — EXCELLENT</div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Background: Near-black (#0d0c0b)',why:'Dark backgrounds create <em>maximum contrast</em> for light text. The contrast ratio of 15:1 far exceeds WCAG accessibility standards (minimum 4.5:1).'},
+          {num:2,what:'Gold accent for label',why:'The gold eyebrow is a <em>third color</em> creating contrast against both the dark background and the cream headline. Three-tier color contrast guides reading order.'},
+          {num:3,what:'Red CTA button',why:'The red button has the <em>highest contrast</em> of any element — it stands out most. This is intentional: the most important action gets the highest contrast.'},
+          {num:4,what:'Muted body text',why:'Body text is slightly muted (#b8b0a4) rather than pure white. This creates a <em>contrast hierarchy</em>: bright headline > muted body > darkest background.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Fix the Low-Contrast Poster',
+      brief:'A client shows you a poster with terrible contrast. Everything blends together — nothing stands out.',
+      constraints:['Focus only on contrast','No layout changes — same structure','Use size, color, and weight contrast'],
+      prompt:'You have a poster with: a headline, a tagline, three bullet points, and a CTA button — all in medium grey on a light grey background. Nobody can read it. Rebuild it with strong contrast. Ask yourself: What\'s most important? Give it the highest contrast. What\'s least important? Let it fade back.',
+      solution:`<div style="background:#1e1b18;padding:32px;border-radius:4px;max-width:400px;margin:0 auto">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:#d4a017;margin-bottom:12px;text-transform:uppercase">Annual Conference 2025</div>
+        <div style="font-family:'Fraunces',serif;font-size:36px;font-weight:900;color:#f0ebe2;line-height:1.05;margin-bottom:16px">Design<br>Summit</div>
+        <div style="font-size:13px;color:#b8b0a4;line-height:1.7;margin-bottom:20px">Three days of talks, workshops and networking with the world's best designers.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#b8b0a4"><span style="color:#e84f2b;font-weight:700">→</span> 40+ world-class speakers</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#b8b0a4"><span style="color:#e84f2b;font-weight:700">→</span> 3 days, 12 workshops</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#b8b0a4"><span style="color:#e84f2b;font-weight:700">→</span> San Francisco, Oct 14–16</div>
+        </div>
+        <div style="background:#e84f2b;color:white;font-weight:700;font-size:13px;padding:12px 24px;border-radius:4px;display:inline-block;letter-spacing:0.08em">GET YOUR TICKET →</div>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--card);border-radius:4px;font-size:12px;color:var(--text2);line-height:1.7">
+        <strong style="color:var(--gold)">Contrast decisions made:</strong><br>
+        1. Dark bg + cream title = 15:1 ratio (max contrast for most important element).<br>
+        2. Gold label is less important than title, so gets medium contrast.<br>
+        3. Body text is purposely muted — it supports, not competes.<br>
+        4. Red bullet arrows + red CTA: the same color ties them together and pops against dark.
+      </div>`
+    }
+  },
+  {
+    id:'L03', phase:1, num:'03', title:'Alignment',
+    subtitle:'Every element connects to an invisible grid — nothing is placed randomly',
+    tag:'Solo Principle',
+    theory:`
+      <p class="theory-text"><strong>Alignment</strong> is the principle that says nothing should be placed randomly on the page. Every element should have a deliberate visual connection to something else.</p>
+      <p class="theory-text">When you align elements, you create invisible lines that tie everything together — even when those lines aren't visible. This creates <strong>order, professionalism, and clarity</strong>.</p>
+      <div class="theory-rule"><strong>Edge Alignment:</strong> Align the left edges of all text. Or all right edges. Consistency on one axis creates a strong visual spine.</div>
+      <div class="theory-rule"><strong>Center Alignment:</strong> Use for short, formal text (posters, titles). Avoid for long body text — it's hard to read.</div>
+      <div class="theory-rule"><strong>Grid Alignment:</strong> Divide the canvas into invisible columns. Every element sits on a column edge or spans multiple columns.</div>
+      <p class="theory-text">The most common beginner mistake: randomly shifting text a few pixels off from the grid. Your subconscious notices this even if you can't name it — it feels "off."</p>
+    `,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ Random placement — Feels chaotic',
+          html:`<div style="background:#f7f3ed;padding:32px;min-height:200px;position:relative;color:#1a1714">
+            <div style="font-size:22px;font-weight:900;font-family:'Fraunces',serif;position:absolute;top:24px;left:40px">Company Name</div>
+            <div style="font-size:11px;color:#6b6258;position:absolute;top:56px;left:52px;font-family:'JetBrains Mono',monospace">TAGLINE HERE</div>
+            <div style="background:#e84f2b;color:white;padding:8px 16px;font-size:11px;font-weight:700;position:absolute;top:90px;left:60px;border-radius:2px">Button</div>
+            <div style="font-size:11px;color:#6b6258;position:absolute;bottom:32px;left:46px">contact@company.com</div>
+            <div style="font-size:11px;color:#6b6258;position:absolute;bottom:50px;left:35px">+1 555 000 1234</div>
+            <div style="position:absolute;bottom:24px;right:28px;font-size:9px;color:#aaa9a5;font-family:'JetBrains Mono',monospace">← Notice nothing lines up</div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ Left-edge alignment — Clean & confident',
+          html:`<div style="background:#f7f3ed;padding:32px;min-height:200px;color:#1a1714;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;color:#e84f2b;text-transform:uppercase;margin-bottom:6px">COMPANY NAME</div>
+              <div style="font-size:26px;font-weight:900;font-family:'Fraunces',serif;line-height:1.1;margin-bottom:8px">The Best Product<br>You'll Ever Use</div>
+              <div style="font-size:12px;color:#6b6258;margin-bottom:16px;line-height:1.6">Supporting tagline that explains the value clearly.</div>
+              <div style="background:#1a1714;color:#f0ebe2;padding:9px 18px;font-size:11px;font-weight:700;display:inline-block;border-radius:3px;letter-spacing:0.08em">LEARN MORE →</div>
+            </div>
+            <div style="border-top:1px solid #d8d0c6;padding-top:12px;display:flex;gap:20px">
+              <div style="font-size:11px;color:#6b6258;font-family:'JetBrains Mono',monospace">contact@co.com</div>
+              <div style="font-size:11px;color:#6b6258;font-family:'JetBrains Mono',monospace">+1 555 000 1234</div>
+            </div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Strict left-edge alignment',why:'Every text element — headline, tagline, button, contact info — aligns to the <em>same left edge</em>. This invisible vertical line creates visual order.'},
+          {num:2,what:'Top group vs. bottom group',why:'Related elements are close together (top: branding; bottom: contact). The gap between groups creates breathing room and signals they are separate.'},
+          {num:3,what:'Red label breaks alignment intentionally',why:'The tiny red label slightly overhangs — a deliberate micro-break that makes the otherwise rigid layout feel less mechanical. <em>Rules can be broken once you understand them.</em>'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Align a Business Card',
+      brief:'A freelance photographer gives you scattered text elements for their business card. Align everything.',
+      constraints:['Left-align everything to a consistent edge','No element should be "floating" alone','Related info must be grouped together'],
+      prompt:'Elements you have: Name "Sarah Chen", Title "Photographer & Filmmaker", Phone "+44 7700 900123", Email "sarah@chenvisuals.com", Website "chenvisuals.com", Instagram "@sarahchen". Arrange these on a business card (horizontal, 90×55mm proportions) using strict alignment.',
+      solution:`<div style="background:#0d0c0b;width:100%;max-width:400px;aspect-ratio:90/55;border-radius:4px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;margin:0 auto">
+        <div>
+          <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#f0ebe2;margin-bottom:3px">Sarah Chen</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#e84f2b">Photographer & Filmmaker</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#7a7068">+44 7700 900123</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#7a7068">sarah@chenvisuals.com</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#7a7068">chenvisuals.com</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#d4a017">@sarahchen</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--card);border-radius:4px;font-size:12px;color:var(--text2);line-height:1.7">
+        <strong style="color:var(--gold)">Alignment decisions:</strong><br>
+        All left-column elements align to the same left edge. Name + title form one cluster (proximity). Contact details form another cluster at bottom-left. The Instagram handle sits at bottom-right — a deliberate visual counterweight. Nothing is randomly placed.
+      </div>`
+    }
+  },
+  {
+    id:'L04', phase:1, num:'04', title:'Proximity',
+    subtitle:'Group related things together — space is the signal of relationship',
+    tag:'Solo Principle',
+    theory:`
+      <p class="theory-text"><strong>Proximity</strong> is simple but powerful: things that belong together should be placed near each other. Things that don't belong together should be separated by space.</p>
+      <p class="theory-text">Your brain reads physical closeness as <em>meaning</em>. When elements are close together, we assume they're related. When they're far apart, we assume they're different topics.</p>
+      <div class="theory-rule"><strong>Group related elements:</strong> A person's name, title, and contact info should be clustered together — not scattered.</div>
+      <div class="theory-rule"><strong>Use space to separate unrelated groups:</strong> A heading and its paragraph should have less space between them than the gap between two different sections.</div>
+      <div class="theory-rule"><strong>Proximity creates visual hierarchy:</strong> Tight clusters read as "these are connected." Isolated elements read as "this is special."</div>
+      <p class="theory-text">Test: cover your design and look only at the white space. Does the space tell a clear story about what groups of information exist?</p>
+    `,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ No proximity — Scrambled information',
+          html:`<div style="background:#f7f3ed;padding:28px;min-height:220px;color:#1a1714;font-size:12px;line-height:2.5">
+            <div style="font-weight:700;font-size:15px">Marcus Johnson</div>
+            <div>marcus@studio.com</div>
+            <div style="font-weight:700;font-size:15px">Services</div>
+            <div>Senior Designer</div>
+            <div>+1 555 0100</div>
+            <div>Branding</div>
+            <div>LinkedIn: /marcusjohnson</div>
+            <div>Typography</div>
+            <div>10 years experience</div>
+            <div>Web Design</div>
+            <div style="font-size:9px;color:#9a9088;font-family:'JetBrains Mono',monospace">← All elements evenly spaced — no groups</div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ Proximity grouping — Instantly scannable',
+          html:`<div style="background:#f7f3ed;padding:28px;min-height:220px;color:#1a1714">
+            <div style="margin-bottom:20px">
+              <div style="font-weight:900;font-size:17px;font-family:'Fraunces',serif;margin-bottom:2px">Marcus Johnson</div>
+              <div style="font-size:12px;color:#6b6258;margin-bottom:1px">Senior Designer · 10 years experience</div>
+            </div>
+            <div style="height:1px;background:#d8d0c6;margin-bottom:16px"></div>
+            <div style="display:flex;gap:32px;margin-bottom:16px">
+              <div>
+                <div style="font-size:9px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#e84f2b;margin-bottom:6px;font-family:'JetBrains Mono',monospace">CONTACT</div>
+                <div style="font-size:11px;color:#6b6258;line-height:2;font-family:'JetBrains Mono',monospace">marcus@studio.com<br>+1 555 0100<br>/marcusjohnson</div>
+              </div>
+              <div>
+                <div style="font-size:9px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#e84f2b;margin-bottom:6px;font-family:'JetBrains Mono',monospace">SERVICES</div>
+                <div style="font-size:11px;color:#6b6258;line-height:2">Branding<br>Typography<br>Web Design</div>
+              </div>
+            </div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Name + Title cluster (top)',why:'Name and job title are separated from everything else by a larger gap. They form the "who is this person" group — naturally read first.'},
+          {num:2,what:'A dividing line creates a visual separator',why:'A horizontal rule enforces the gap between the identity section and the details section. <em>Physical space + visual line = unmistakable separation.</em>'},
+          {num:3,what:'Contact + Services as side-by-side columns',why:'Each column is its own proximity group. Items within each column are tightly packed. The gap between columns signals "different topics."'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Reorganize a Cluttered Receipt',
+      brief:'A store receipt has all information randomly ordered. Use proximity to group: store info, purchase details, totals, and payment.',
+      constraints:['Group related items with tight spacing','Separate groups with clear gaps or dividers','Do not add or remove any information'],
+      prompt:'Info to organize: Store Name, Store Address, Store Phone, Receipt #, Date, Time, Cashier, Item 1: Coffee $4.50, Item 2: Sandwich $8.75, Item 3: Cookie $2.25, Subtotal $15.50, Tax $1.24, Total $16.74, Payment: Visa ending 4242, Status: Approved.',
+      solution:`<div style="background:white;color:#1a1714;max-width:280px;margin:0 auto;padding:24px;font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:4px">
+        <div style="text-align:center;margin-bottom:16px">
+          <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:900">Morning Roast</div>
+          <div style="color:#6b6258;font-size:10px;line-height:1.8">123 High Street, London<br>Tel: +44 20 7000 0100</div>
+        </div>
+        <div style="border-top:1px dashed #d8d0c6;border-bottom:1px dashed #d8d0c6;padding:10px 0;margin-bottom:12px;display:flex;justify-content:space-between;color:#6b6258;font-size:10px">
+          <div>Receipt #00481<br>Cashier: Jamie</div>
+          <div style="text-align:right">14 Mar 2025<br>09:41 AM</div>
+        </div>
+        <div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;padding:4px 0">Coffee<span>$4.50</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0">Sandwich<span>$8.75</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0">Cookie<span>$2.25</span></div>
+        </div>
+        <div style="border-top:1px dashed #d8d0c6;padding-top:10px;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;padding:3px 0;color:#6b6258">Subtotal<span>$15.50</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0;color:#6b6258">Tax<span>$1.24</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;font-weight:700;font-size:13px;border-top:1px solid #1a1714;margin-top:4px">TOTAL<span>$16.74</span></div>
+        </div>
+        <div style="background:#f7f3ed;padding:10px;border-radius:3px;text-align:center;color:#6b6258;font-size:10px">Visa ····4242 · APPROVED</div>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--card);border-radius:4px;font-size:12px;color:var(--text2);line-height:1.7">
+        <strong style="color:var(--gold)">4 clear proximity groups:</strong> (1) Store identity, (2) Transaction meta, (3) Items, (4) Totals, (5) Payment. Each group is separated by gaps or dashed lines. Within each group, items are tightly packed to signal "these belong together."
+      </div>`
+    }
+  },
+  {
+    id:'L05', phase:1, num:'05', title:'Repetition',
+    subtitle:'Repeat visual elements to build consistency and brand recognition',
+    tag:'Solo Principle',
+    theory:`
+      <p class="theory-text"><strong>Repetition</strong> is how you make a design feel like a <em>system</em>, not a collection of random parts. When you repeat colors, fonts, shapes, or patterns throughout a design, everything feels cohesive and intentional.</p>
+      <p class="theory-text">Repetition is the foundation of <strong>brand identity</strong>. The reason you recognize Nike by just seeing a swoosh, or Apple by seeing a certain typeface and color — it's repetition across every touchpoint.</p>
+      <div class="theory-rule"><strong>Repeat your font:</strong> Use the same 2 typefaces everywhere. Consistent typography = professional.</div>
+      <div class="theory-rule"><strong>Repeat your color:</strong> Your accent color should appear in the same role every time — buttons, highlights, key data.</div>
+      <div class="theory-rule"><strong>Repeat structural patterns:</strong> If your first section has a left border + label + content, every section should follow the same structure.</div>
+      <p class="theory-text">Warning: repetition without variation becomes boring. The skill is finding the right elements to repeat while allowing other elements to vary.</p>
+    `,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ No repetition — Each card looks different',
+          html:`<div style="background:#f0ede8;padding:24px;display:flex;gap:10px;flex-wrap:wrap">
+            <div style="background:#e84f2b;color:white;padding:14px;border-radius:8px;font-size:12px;width:130px">
+              <div style="font-size:18px;margin-bottom:6px">🎨</div>
+              <div style="font-weight:900;margin-bottom:4px">Design</div>
+              <div style="opacity:0.8;font-size:11px">Brand identity creation</div>
+            </div>
+            <div style="background:white;color:#333;padding:14px;border-radius:0;font-size:13px;width:130px;border:2px solid #333">
+              <div style="font-weight:400;text-decoration:underline;margin-bottom:6px;font-size:16px">Strategy</div>
+              <div style="font-size:10px;font-family:serif">Marketing planning services</div>
+            </div>
+            <div style="background:#1a1714;color:#d4a017;padding:14px;border-radius:50px;font-size:12px;width:130px;text-align:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;margin-bottom:4px">CODE</div>
+              <div style="font-size:10px;opacity:0.7">Web development</div>
+            </div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ Consistent repetition — Feels like a system',
+          html:`<div style="background:#f0ede8;padding:24px;display:flex;gap:10px;flex-wrap:wrap">
+            <div style="background:white;border:1px solid #d8d0c6;padding:18px;border-radius:4px;font-size:12px;width:130px;border-top:3px solid #e84f2b">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#e84f2b;margin-bottom:8px">Design</div>
+              <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#1a1714;margin-bottom:6px">Brand Identity</div>
+              <div style="font-size:11px;color:#6b6258;line-height:1.5">From logo to full visual system</div>
+            </div>
+            <div style="background:white;border:1px solid #d8d0c6;padding:18px;border-radius:4px;font-size:12px;width:130px;border-top:3px solid #e84f2b">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#e84f2b;margin-bottom:8px">Strategy</div>
+              <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#1a1714;margin-bottom:6px">Marketing</div>
+              <div style="font-size:11px;color:#6b6258;line-height:1.5">Planning and campaign direction</div>
+            </div>
+            <div style="background:white;border:1px solid #d8d0c6;padding:18px;border-radius:4px;font-size:12px;width:130px;border-top:3px solid #e84f2b">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#e84f2b;margin-bottom:8px">Code</div>
+              <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#1a1714;margin-bottom:6px">Web Design</div>
+              <div style="font-size:11px;color:#6b6258;line-height:1.5">Responsive, fast, accessible</div>
+            </div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Red top border on every card',why:'The same 3px red border-top appears on all three cards. This <em>repeated element</em> immediately signals "these three things are part of the same family."'},
+          {num:2,what:'Same font for label, same font for title',why:'Every card uses JetBrains Mono for the category label and Fraunces for the title — <em>always in the same role</em>. The repetition creates instant recognition.'},
+          {num:3,what:'Same card structure every time',why:'Label → Title → Description. The exact same order in every card. Your reader only needs to learn the pattern once, then reads every card faster.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Build a Consistent Slide System',
+      brief:'Design the structure for 3 presentation slides. Each slide covers a different topic but must feel like it belongs to the same deck.',
+      constraints:['Every slide must repeat: same accent color, same font hierarchy','Vary only: the specific content and perhaps section colors','The viewer should instantly recognize "this is from the same presentation"'],
+      prompt:'Topics: (1) Company Overview, (2) Q3 Results, (3) Next Steps. Create the same slide layout template that works for all three, then show how each slide would look filled in with different content. The structure should repeat; only the content should change.',
+      solution:`<div style="display:flex;flex-direction:column;gap:12px">
+        ${['Company Overview','Q3 Results — 24% Growth','Next Steps & Roadmap'].map((t,i)=>`
+        <div style="background:#1e1b18;border-radius:4px;overflow:hidden;display:flex;height:140px">
+          <div style="width:5px;background:#e84f2b;flex-shrink:0"></div>
+          <div style="padding:20px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.2em;color:#e84f2b;text-transform:uppercase;margin-bottom:6px">0${i+1} / 03</div>
+              <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:#f0ebe2">${t}</div>
+            </div>
+            <div style="display:flex;gap:16px">
+              <div style="height:2px;flex:1;background:#302c27;border-radius:1px"></div>
+              <div style="height:2px;flex:2;background:#302c27;border-radius:1px"></div>
+              <div style="height:2px;flex:1.5;background:#302c27;border-radius:1px"></div>
+            </div>
+          </div>
+          <div style="width:120px;background:#252119;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <div style="font-family:'Fraunces',serif;font-size:48px;font-weight:900;color:#252119;text-shadow:0 0 0 #302c27;color:#302c27">0${i+1}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--card);border-radius:4px;font-size:12px;color:var(--text2);line-height:1.7">
+        <strong style="color:var(--gold)">What repeats on every slide:</strong> (1) Red left border, (2) Red slide number label in JetBrains Mono, (3) Fraunces serif headline, (4) Dark background, (5) Large faded number on right, (6) Grey line-dividers at bottom. Content changes; the system stays identical.
+      </div>`
+    }
+  },
+  {
+    id:'L06', phase:1, num:'06', title:'Visual Hierarchy',
+    subtitle:'Tell the viewer what to look at first, second, and third',
+    tag:'Solo Principle',
+    theory:`
+      <p class="theory-text"><strong>Visual Hierarchy</strong> is the arrangement of elements so viewers naturally look at the most important things first. It answers the question: "Where does the eye go?"</p>
+      <p class="theory-text">Hierarchy is created through <em>size, weight, color, and position</em>. The biggest, boldest, most colorful element gets noticed first. The smallest, thinnest, most faded element gets noticed last — if at all.</p>
+      <div class="theory-rule"><strong>Level 1 (Primary):</strong> ONE thing. The headline, the hero number, the main message. Largest. Most contrast. Demands attention.</div>
+      <div class="theory-rule"><strong>Level 2 (Secondary):</strong> Supporting context. Helps you understand the primary. Noticeably smaller or lighter than Level 1.</div>
+      <div class="theory-rule"><strong>Level 3 (Tertiary):</strong> Fine print. Details. Captions. Scanned only if the reader wants more. Can almost disappear.</div>
+      <p class="theory-text">The most common beginner mistake: creating 5–7 levels of similar size, making everything feel equal — so nothing stands out. Professional designers limit themselves to 3 levels maximum.</p>
+    `,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ Flat hierarchy — Nothing stands out',
+          html:`<div style="background:#f7f3ed;padding:28px;color:#1a1714">
+            <div style="font-size:14px;font-weight:600;margin-bottom:6px">ANNUAL SUMMIT 2025</div>
+            <div style="font-size:14px;margin-bottom:6px">The Future of Design Thinking</div>
+            <div style="font-size:13px;margin-bottom:6px">Join 500+ designers for 3 days of learning</div>
+            <div style="font-size:13px;margin-bottom:6px">San Francisco • October 14–16</div>
+            <div style="font-size:13px;margin-bottom:6px">Keynote Speakers: Anne Brown, Karl Smith</div>
+            <div style="font-size:12px;margin-bottom:6px;background:#e84f2b;color:white;padding:7px 14px;border-radius:2px;display:inline-block">Register Now</div>
+            <div style="font-size:12px;color:#6b6258">Early bird tickets from $299</div>
+            <div style="font-size:9px;color:#9a8a74;margin-top:12px;font-family:'JetBrains Mono',monospace">← All roughly the same size and weight</div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ 3-level hierarchy — Instant comprehension',
+          html:`<div style="background:#1e1b18;padding:28px;color:#f0ebe2">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;color:#d4a017;margin-bottom:10px;text-transform:uppercase">Annual Summit 2025</div>
+            <div style="font-family:'Fraunces',serif;font-size:34px;font-weight:900;line-height:1.05;color:#f0ebe2;margin-bottom:10px">The Future<br>of Design<br>Thinking</div>
+            <div style="font-size:13px;color:#b8b0a4;line-height:1.7;margin-bottom:16px">Join 500+ designers for 3 days of learning.<br>Keynote: Anne Brown, Karl Smith.</div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <div style="background:#e84f2b;color:white;font-weight:700;font-size:12px;padding:10px 20px;border-radius:3px;letter-spacing:0.06em">REGISTER →</div>
+              <div style="font-size:11px;color:#7a7068">San Francisco · Oct 14–16 · from $299</div>
+            </div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Level 1: Giant Fraunces headline',why:'34px, extra-bold, near-white. This is the most visually dominant element. Viewers read this <em>in 0.2 seconds</em>. Even if they read nothing else, they know the topic.'},
+          {num:2,what:'Level 2: Body paragraph',why:'Same color as text but smaller, lighter weight. Provides context. You read this second, only after you\'ve decided the Level 1 is interesting.'},
+          {num:3,what:'Level 3: Meta info in one line',why:'Date, location, price — all compressed into one small, muted line. Accessible if you want it, invisible if you don\'t.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Redesign a Flat Website Hero',
+      brief:'A homepage hero has 8 pieces of text all displayed at 16px with no weight variation. Create clear 3-level hierarchy.',
+      constraints:['Maximum 3 hierarchy levels','Level 1 must be at least 3× the size of Level 3','Use weight and color, not just size'],
+      prompt:'Text available: Company Name "Forma Studio", Tagline "We design digital products that people actually love", Description "Over 200 startups and enterprises trust us to transform their brand and product experience", Stats "200+ Clients, 500+ Projects, 8 Years", CTA1 "See Our Work", CTA2 "Get in Touch".',
+      solution:`<div style="background:#0c0b0a;padding:48px 40px;min-height:300px;display:flex;flex-direction:column;justify-content:center;border-radius:4px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:#e84f2b;text-transform:uppercase;margin-bottom:16px">Forma Studio</div>
+        <div style="font-family:'Fraunces',serif;font-size:clamp(32px,5vw,52px);font-weight:900;color:#f0ebe2;line-height:1.05;margin-bottom:20px;max-width:560px">We design digital products that people <em style="color:#e84f2b;font-style:italic">actually</em> love</div>
+        <div style="font-size:14px;color:#7a7068;margin-bottom:32px;max-width:480px;line-height:1.7">200+ startups and enterprises trust us to transform their brand and product experience.</div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <button style="background:#e84f2b;color:white;border:none;font-weight:700;font-size:13px;padding:13px 28px;border-radius:4px;letter-spacing:0.06em;cursor:pointer">SEE OUR WORK →</button>
+          <button style="background:none;color:#b8b0a4;border:1px solid #302c27;font-size:13px;padding:13px 24px;border-radius:4px;cursor:pointer">Get in Touch</button>
+          <div style="display:flex;gap:24px;margin-left:8px">
+            <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#f0ebe2">200+</div><div style="font-size:10px;color:#7a7068;font-family:'JetBrains Mono',monospace">CLIENTS</div></div>
+            <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#f0ebe2">500+</div><div style="font-size:10px;color:#7a7068;font-family:'JetBrains Mono',monospace">PROJECTS</div></div>
+            <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#f0ebe2">8yr</div><div style="font-size:10px;color:#7a7068;font-family:'JetBrains Mono',monospace">EXPERIENCE</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--card);border-radius:4px;font-size:12px;color:var(--text2);line-height:1.7">
+        <strong style="color:var(--gold)">Hierarchy map:</strong> L1 = 52px bold headline (most important — what you do). L2 = 14px description + CTAs (how to learn more). L3 = stats + secondary button (supporting proof). Company name is tiny and fades back — it's already visible in the browser tab/logo.
+      </div>`
+    }
+  },
+  {
+    id:'L07', phase:1, num:'07', title:'Color Theory',
+    subtitle:'Use color strategically — every hue sends a psychological signal',
+    tag:'Solo Principle',
+    theory:`
+      <p class="theory-text"><strong>Color Theory</strong> is one of the most complex topics in design — and one of the most powerful tools. Color communicates <em>before words</em>. In 90 milliseconds, color alone affects how we feel about a design.</p>
+      <div class="theory-rule"><strong>Color Psychology:</strong> Red = energy, urgency, passion. Blue = trust, calm, authority. Green = nature, growth, health. Yellow = optimism, warning. Purple = luxury, mystery. Black = sophistication, power.</div>
+      <div class="theory-rule"><strong>The 60-30-10 Rule:</strong> 60% dominant color (backgrounds, large areas), 30% secondary (cards, headers), 10% accent (buttons, highlights, key data). Never equal thirds — that creates visual chaos.</div>
+      <div class="theory-rule"><strong>Color Harmonies:</strong> Complementary (opposite on wheel) = high contrast. Analogous (adjacent) = calm harmony. Triadic (three equal) = vibrant balance. Monochromatic (one hue) = elegant sophistication.</div>
+      <p class="theory-text">Always check contrast ratios. The minimum for readable text is 4.5:1 (WCAG AA). Your design may look great on your screen and be unreadable to someone with different vision.</p>
+    `,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ Wrong color psychology for the brand',
+          html:`<div style="background:#ff0066;padding:28px;text-align:center;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+            <div style="font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.7);font-family:'JetBrains Mono',monospace;text-transform:uppercase">Private Wealth Management</div>
+            <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:white;line-height:1.1">SecureVault<br>Bank</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.8);line-height:1.6;max-width:200px">Your financial security, our priority. Trusted by 50,000 clients.</div>
+            <div style="background:yellow;color:#333;padding:8px 18px;font-weight:700;font-size:11px;border-radius:2px;margin-top:4px">Open Account</div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.5);margin-top:8px;font-family:'JetBrains Mono',monospace">← Neon pink + yellow = nightclub, not bank</div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ Color matches brand values',
+          html:`<div style="background:#0d1f3c;padding:28px;text-align:center;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+            <div style="font-size:10px;letter-spacing:0.2em;color:#d4a017;font-family:'JetBrains Mono',monospace;text-transform:uppercase">Private Wealth Management</div>
+            <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:#f0ebe2;line-height:1.1">SecureVault<br>Bank</div>
+            <div style="font-size:11px;color:#8899b8;line-height:1.6;max-width:200px">Your financial security, our priority. Trusted by 50,000 clients.</div>
+            <div style="background:#d4a017;color:#0d1f3c;padding:8px 18px;font-weight:700;font-size:11px;border-radius:2px;margin-top:4px;letter-spacing:0.08em">OPEN ACCOUNT →</div>
+            <div style="font-size:9px;color:#4a5a78;margin-top:8px;font-family:'JetBrains Mono',monospace">Dark navy + gold = trust, authority, wealth</div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Deep navy background (#0d1f3c)',why:'Navy blue is <em>the definitive "trust" color</em>. Used by almost every major financial institution (JPMorgan, Goldman Sachs, Barclays, HSBC). Customers subconsciously associate dark blue with stability.'},
+          {num:2,what:'Gold accent for CTA and label',why:'Gold communicates wealth, premium quality, and exclusivity. As a <em>10% accent color</em>, it draws the eye to the most important element (the CTA) without overwhelming the design.'},
+          {num:3,what:'Muted steel-blue body text',why:'A slightly lighter, blue-shifted muted color for body text. Stays on-palette (cool, trustworthy) while creating the necessary <em>hierarchy distance</em> from the headline.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Choose a Palette for Three Brands',
+      brief:'Three brands, three completely different personalities. Choose the right color palette for each based on their brief.',
+      constraints:['Each palette: 1 dominant + 1 secondary + 1 accent','Colors must match the emotional brief, not just "look nice"','Explain why each color was chosen'],
+      prompt:'Brand 1: "Sprout" — organic baby food for new parents. Safe, natural, joyful. Brand 2: "APEX" — extreme sports energy drink for athletes 18–30. Aggressive, fast, powerful. Brand 3: "Auris" — luxury headphones for audiophiles. Premium, refined, minimal.',
+      solution:`<div style="display:flex;flex-direction:column;gap:16px">
+        <div style="background:#2d4a1e;padding:20px;border-radius:4px;display:flex;align-items:center;gap:16px">
+          <div style="flex:1">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#86c06a;text-transform:uppercase;margin-bottom:4px">Brand 01 — Sprout</div>
+            <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#f5f0d8">Natural baby food</div>
+            <div style="font-size:11px;color:#86c06a;margin-top:6px;line-height:1.6">Soft green + warm cream + peach accent. <br>Green = growth/nature, cream = gentle/safe, peach = joy/warmth</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div style="width:36px;height:36px;border-radius:50%;background:#2d4a1e"></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#f5f0d8"></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#f4a261"></div>
+          </div>
+        </div>
+        <div style="background:#0a0a0a;padding:20px;border-radius:4px;display:flex;align-items:center;gap:16px;border:1px solid #e84f2b">
+          <div style="flex:1">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#e84f2b;text-transform:uppercase;margin-bottom:4px">Brand 02 — APEX</div>
+            <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:900;color:#f0ebe2">Extreme energy drink</div>
+            <div style="font-size:11px;color:#b8b0a4;margin-top:6px;line-height:1.6">Pure black + red + high-vis yellow-green.<br>Black = power, red = aggression/speed, yellow-green = danger/energy</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div style="width:36px;height:36px;border-radius:50%;background:#0a0a0a;border:1px solid #333"></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#e84f2b"></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#c8f400"></div>
+          </div>
+        </div>
+        <div style="background:#f7f5f2;padding:20px;border-radius:4px;display:flex;align-items:center;gap:16px">
+          <div style="flex:1">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#7a7068;text-transform:uppercase;margin-bottom:4px">Brand 03 — Auris</div>
+            <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#1a1714">Luxury headphones</div>
+            <div style="font-size:11px;color:#7a7068;margin-top:6px;line-height:1.6">Warm off-white + charcoal + bronze accent.<br>White = minimalist/pure, charcoal = sophisticated, bronze = luxury without loudness</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div style="width:36px;height:36px;border-radius:50%;background:#f7f5f2;border:1px solid #d8d0c6"></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#2c2825"></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#a07840"></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--card);border-radius:4px;font-size:12px;color:var(--text2);line-height:1.7">
+        <strong style="color:var(--gold)">The key principle:</strong> Color choice is never about personal preference. It's about <em>emotional alignment with your target audience</em>. The same person might love all three designs — but each palette speaks to a completely different emotional state.
+      </div>`
+    }
+  },
+  {
+    id:'L08', phase:1, num:'08', title:'Typography',
+    subtitle:'Master fonts — the most-used yet least-understood design tool',
+    tag:'Solo Principle',
+    theory:`
+      <p class="theory-text"><strong>Typography</strong> is 90% of design. Choosing the right font communicates personality before a word is even read. Every typeface has a voice.</p>
+      <div class="theory-rule"><strong>Serif fonts</strong> (Times, Georgia, Garamond): Traditional, trustworthy, editorial, premium. Use for: luxury brands, books, long-form reading, finance.</div>
+      <div class="theory-rule"><strong>Sans-serif fonts</strong> (Helvetica, Futura, DM Sans): Clean, modern, neutral, functional. Use for: technology, UI, signage, anything needing clear readability at small sizes.</div>
+      <div class="theory-rule"><strong>Monospace fonts</strong> (Courier, JetBrains Mono): Technical, retro, code-like. Use for: tech brands, labels, data, captions — never for body text.</div>
+      <div class="theory-rule"><strong>Display/Decorative fonts:</strong> High personality, low versatility. Use for: headlines only, one word, never full paragraphs.</div>
+      <p class="theory-text"><strong>Pairing rule:</strong> Use maximum 2 typefaces. One expressive (display/serif for headlines) + one functional (sans-serif for body). Never 2 similar fonts — contrast is the goal.</p>
+      <p class="theory-text"><strong>Size hierarchy:</strong> Display (72–96px) → H1 (36–48px) → H2 (24–30px) → Body (15–18px) → Caption (11–13px). Each step should feel noticeably different.</p>
+    `,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ Wrong font for brand + no contrast in pairing',
+          html:`<div style="background:#f7f3ed;padding:28px;min-height:220px;color:#1a1714">
+            <div style="font-size:9px;letter-spacing:0.1em;color:#6b6258;margin-bottom:6px">STUDIO BRIEF</div>
+            <div style="font-family:cursive;font-size:22px;font-weight:400;margin-bottom:8px;color:#1a1714">Our Design Process</div>
+            <div style="font-family:cursive;font-size:13px;line-height:1.7;color:#6b6258;margin-bottom:16px">We approach every project with structure and analytical thinking, bringing systematic solutions to complex visual challenges.</div>
+            <div style="font-family:cursive;font-size:11px;color:#9a8a74">• Discovery phase<br>• Strategy development<br>• Iterative design</div>
+            <div style="font-size:9px;color:#c4bdb5;margin-top:16px;font-family:'JetBrains Mono',monospace">← Cursive used for technical/analytical content = wrong voice</div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ Font choice matches the content\'s voice',
+          html:`<div style="background:#1e1b18;padding:28px;min-height:220px;color:#f0ebe2">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;color:#e84f2b;margin-bottom:8px;text-transform:uppercase">Studio Brief</div>
+            <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;margin-bottom:10px;line-height:1.1;font-style:italic">Our Design<br>Process</div>
+            <div style="font-family:'Outfit',sans-serif;font-size:13px;line-height:1.75;color:#b8b0a4;margin-bottom:16px">We approach every project with structure and analytical thinking, bringing systematic solutions to complex visual challenges.</div>
+            <div style="font-family:'Outfit',sans-serif;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#b8b0a4"><span style="color:#e84f2b;font-family:'JetBrains Mono',monospace">01</span>Discovery phase</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#b8b0a4"><span style="color:#e84f2b;font-family:'JetBrains Mono',monospace">02</span>Strategy development</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#b8b0a4"><span style="color:#e84f2b;font-family:'JetBrains Mono',monospace">03</span>Iterative design</div>
+            </div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Fraunces serif for the headline (italic)',why:'Fraunces in italic carries authority with personality. The <em>editorial serif voice</em> elevates the "process" headline — it feels thoughtful, considered, premium.'},
+          {num:2,what:'Outfit sans-serif for body text',why:'Clean, neutral, highly readable at small sizes. Body text should <em>disappear</em> — the reader should read the words, not notice the font. Sans-serif achieves this.'},
+          {num:3,what:'JetBrains Mono for numbers/labels',why:'Three fonts, three roles: display (serif), body (sans), labels (mono). Monospace numbers in red create <em>maximum distinctness</em> from the surrounding text.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Choose Font Pairings for 3 Brands',
+      brief:'Three brands need font pairings. Match the typeface personality to the brand personality.',
+      constraints:['Max 2 fonts per brand','Headline font must contrast with body font','Explain the emotional reason for each choice'],
+      prompt:'Brand A: "TechCore" — B2B enterprise software. Values: efficiency, reliability, clarity. Brand B: "La Petite" — French patisserie in London. Values: artisan, Parisian, indulgent. Brand C: "Ground" — sustainable hiking gear. Values: rugged, honest, outdoors.',
+      solution:`<div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:#0d1a2e;padding:24px;border-radius:4px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#3b9eff;text-transform:uppercase;margin-bottom:8px">Brand A — TechCore</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#f0ebe2;letter-spacing:-0.02em;margin-bottom:6px">Enterprise software<br>that just works.</div>
+          <div style="font-size:11px;color:#6d8aaa;line-height:1.7;margin-bottom:10px">Reliable infrastructure for modern teams. Used by 500+ companies.</div>
+          <div style="font-size:9px;color:#3b5a80;font-family:'JetBrains Mono',monospace">HEADLINE: Outfit Bold (geometric sans — efficient, no-nonsense) | BODY: Outfit Regular (same family, smaller — consistent clarity)</div>
+        </div>
+        <div style="background:#f0ece4;padding:24px;border-radius:4px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#9a7840;text-transform:uppercase;margin-bottom:8px">Brand B — La Petite</div>
+          <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:#2c1810;font-style:italic;margin-bottom:6px;">Handcrafted pastries<br>from Paris to you</div>
+          <div style="font-size:11px;color:#6b5838;line-height:1.7;margin-bottom:10px">Every morning, fresh from our kitchen. Croissants, tarts, and macarons made the traditional way.</div>
+          <div style="font-size:9px;color:#9a8070;font-family:'JetBrains Mono',monospace">HEADLINE: Fraunces Italic (editorial serif — French elegance, indulgence) | BODY: Small clean sans (contrast, readability)</div>
+        </div>
+        <div style="background:#1e1a14;padding:24px;border-radius:4px;border:1px solid #3d3020">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#8aaa5a;text-transform:uppercase;margin-bottom:8px">Brand C — Ground</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;color:#f0ebe2;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">GEAR BUILT<br>FOR THE TRAIL</div>
+          <div style="font-size:11px;color:#8a8070;line-height:1.7;margin-bottom:10px">Durable, sustainable hiking equipment tested at altitude. No compromises.</div>
+          <div style="font-size:9px;color:#5a5040;font-family:'JetBrains Mono',monospace">HEADLINE: Outfit Black Uppercase (rugged, utilitarian — like trail signs, no frills) | BODY: Outfit Light (contrast to the bold headline)</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--card);border-radius:4px;font-size:12px;color:var(--text2);line-height:1.7">
+        <strong style="color:var(--gold)">Key insight:</strong> Fonts speak before words do. A cursive script on a tech company or a rigid geometric sans on a patisserie both create <em>cognitive dissonance</em> — something feels wrong even if the viewer can't name it.
+      </div>`
+    }
+  },
+
+  /* ── PHASE 2: TWO PRINCIPLES ── */
+  {
+    id:'L09', phase:2, num:'09', title:'Balance + Contrast',
+    subtitle:'Distribute visual weight while making differences dramatic',
+    tag:'Two Principles',
+    theory:`
+      <p class="theory-text">When you combine <strong>Balance</strong> and <strong>Contrast</strong>, you get designs that are both visually stable <em>and</em> dramatically readable. Neither principle alone is enough for a professional design.</p>
+      <p class="theory-text">Here's the key insight: <strong>Contrast creates imbalance on purpose.</strong> When you make one element very large (contrast), it becomes heavy (imbalance). You must then compensate with opposing elements to restore balance.</p>
+      <div class="theory-rule"><strong>Contrasting elements must be placed for balance:</strong> A large dark photo on the left must be balanced by something meaningful on the right — not just empty space.</div>
+      <div class="theory-rule"><strong>Use contrast to direct, balance to stabilize:</strong> High-contrast elements create hierarchy (the eye follows contrast). Balance then controls where the eye rests.</div>
+      <p class="theory-text">Real designers use these two together constantly — every layout decision is simultaneously a contrast decision AND a balance decision.</p>
+    `,
+    demos:[
+      {
+        type:'single',
+        html:`<div style="background:#f7f3ed;display:flex;overflow:hidden;min-height:240px">
+          <div style="background:#1a1714;flex:0 0 45%;display:flex;align-items:center;justify-content:center;position:relative">
+            <div style="font-family:'Fraunces',serif;font-size:64px;font-weight:900;color:#e84f2b;line-height:0.9;padding:24px">24%</div>
+            <div style="position:absolute;bottom:16px;left:16px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.15em;color:#7a7068;text-transform:uppercase">Q3 Growth</div>
+          </div>
+          <div style="flex:1;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#e84f2b">Annual Report 2025</div>
+            <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#1a1714;line-height:1.2">Record-breaking quarter as demand accelerates</div>
+            <div style="font-size:12px;color:#6b6258;line-height:1.7">Revenue reached $4.2M in Q3, driven by new enterprise contracts and expanded product offerings in Asia-Pacific.</div>
+            <div style="display:flex;gap:16px;margin-top:4px">
+              <div><div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#1a1714">$4.2M</div><div style="font-size:10px;color:#9a8a74;font-family:'JetBrains Mono',monospace">REVENUE</div></div>
+              <div><div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#1a1714">340</div><div style="font-size:10px;color:#9a8a74;font-family:'JetBrains Mono',monospace">CLIENTS</div></div>
+            </div>
+          </div>
+        </div>`,
+        annotations:[
+          {num:1,what:'Dark left column (heavy) balanced by light right column',why:'The near-black left panel is extremely heavy visually. The white right panel provides the counterweight. <em>Balance achieved through color contrast</em> — not size equality.'},
+          {num:2,what:'Giant red "24%" — maximum contrast',why:'The 64px bold red number creates the highest contrast element in the entire design. It is the first thing your eye lands on — by design. <em>Contrast = emphasis = hierarchy.</em>'},
+          {num:3,what:'Small stats balance the large number',why:'The "$4.2M" and "340" figures on the right are intentionally smaller but still bold. They add visual weight to the right column, reinforcing balance while maintaining hierarchy.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Design a Stat-Heavy Report Card',
+      brief:'A startup wants a one-page overview card showing 4 key metrics. Use balance to structure the layout and contrast to make the numbers unforgettable.',
+      constraints:['4 key metrics must all be visible','The most important number must have highest contrast','The layout must feel balanced — not top-heavy or lopsided'],
+      prompt:'Metrics: ARR $2.4M (most important), Customers 1,240, NPS Score 72, Churn Rate 1.2%. Company name "Loop Analytics". Also include a short tagline: "Real-time analytics for modern teams." Make the most important metric impossible to miss.',
+      solution:`<div style="background:#0c0b0a;padding:32px;border-radius:4px;max-width:500px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px">
+          <div>
+            <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#f0ebe2">Loop Analytics</div>
+            <div style="font-size:11px;color:#7a7068">Real-time analytics for modern teams</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#e84f2b;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(232,79,43,0.3);padding:4px 10px;border-radius:2px">Q3 2025</div>
+        </div>
+        <div style="background:#1e1b18;border-radius:4px;padding:28px;margin-bottom:16px;text-align:center;border:1px solid rgba(232,79,43,0.2)">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#e84f2b;margin-bottom:8px">Annual Recurring Revenue</div>
+          <div style="font-family:'Fraunces',serif;font-size:52px;font-weight:900;color:#f0ebe2;line-height:1">$2.4M</div>
+          <div style="font-size:11px;color:#1db87a;margin-top:6px">↑ 38% year-over-year</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div style="background:#1e1b18;padding:16px;border-radius:4px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:#f0ebe2">1,240</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#7a7068;margin-top:4px">Customers</div>
+          </div>
+          <div style="background:#1e1b18;padding:16px;border-radius:4px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:#d4a017">72</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#7a7068;margin-top:4px">NPS Score</div>
+          </div>
+          <div style="background:#1e1b18;padding:16px;border-radius:4px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:#1db87a">1.2%</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#7a7068;margin-top:4px">Churn Rate</div>
+          </div>
+        </div>
+      </div>`
+    }
+  },
+  {
+    id:'L10', phase:2, num:'10', title:'Alignment + Proximity',
+    subtitle:'Structure creates order; grouping creates meaning',
+    tag:'Two Principles',
+    theory:`
+      <p class="theory-text"><strong>Alignment</strong> and <strong>Proximity</strong> are naturally complementary. Alignment creates the invisible structure. Proximity creates the meaning within that structure.</p>
+      <p class="theory-text">Think of it as a filing system: alignment is your folder tabs (consistent, predictable). Proximity is the files inside each folder (grouped by topic).</p>
+      <div class="theory-rule"><strong>Align first, then group:</strong> First establish your alignment spine (left edge, grid columns). Then use proximity to cluster related items along that spine.</div>
+      <div class="theory-rule"><strong>Spacing is your grammar:</strong> Small spaces (8px) = same sentence. Medium spaces (16px) = same paragraph. Large spaces (32px+) = different topic. Huge spaces = section break.</div>
+      <p class="theory-text">Together, these two principles make complex information instantly scannable — like a well-organized book vs. a pile of papers.</p>
+    `,
+    demos:[
+      {
+        type:'single',
+        html:`<div style="background:white;padding:36px;color:#1a1714;max-width:500px;margin:0 auto">
+          <div style="border-bottom:2px solid #1a1714;padding-bottom:16px;margin-bottom:24px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#e84f2b;margin-bottom:4px">Resume</div>
+            <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;margin-bottom:2px">Aisha Okonkwo</div>
+            <div style="font-size:12px;color:#6b6258">Product Designer · 6 Years Experience</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#e84f2b;margin-bottom:10px">Experience</div>
+              <div style="margin-bottom:14px">
+                <div style="font-size:13px;font-weight:700">Lead Designer</div>
+                <div style="font-size:11px;color:#6b6258;margin-bottom:2px">Forma Studio · 2022–Present</div>
+                <div style="font-size:11px;color:#9a8a74;line-height:1.5">Led a team of 4 designers, shipped 12 products</div>
+              </div>
+              <div style="margin-bottom:14px">
+                <div style="font-size:13px;font-weight:700">UI Designer</div>
+                <div style="font-size:11px;color:#6b6258;margin-bottom:2px">Nexio Inc · 2019–2022</div>
+                <div style="font-size:11px;color:#9a8a74;line-height:1.5">Designed mobile app, 200k users</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#e84f2b;margin-bottom:10px">Skills</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+                <span style="background:#f0ede8;padding:4px 8px;font-size:10px;border-radius:2px">Figma</span>
+                <span style="background:#f0ede8;padding:4px 8px;font-size:10px;border-radius:2px">Prototyping</span>
+                <span style="background:#f0ede8;padding:4px 8px;font-size:10px;border-radius:2px">User Research</span>
+                <span style="background:#f0ede8;padding:4px 8px;font-size:10px;border-radius:2px">Design Systems</span>
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#e84f2b;margin-bottom:10px">Contact</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div style="font-size:11px;color:#6b6258;font-family:'JetBrains Mono',monospace">aisha@okonkwo.co</div>
+                <div style="font-size:11px;color:#6b6258;font-family:'JetBrains Mono',monospace">+44 7700 900456</div>
+                <div style="font-size:11px;color:#6b6258;font-family:'JetBrains Mono',monospace">@aishaokonkwo</div>
+              </div>
+            </div>
+          </div>
+        </div>`,
+        annotations:[
+          {num:1,what:'Header section — one proximity group',why:'Name + title + red label are tightly spaced and separated from everything else by a border. This <em>group = identity</em>. Your eye reads it as one unit: "who is this person?"'},
+          {num:2,what:'Two-column grid — strict alignment',why:'Both columns align to the same grid. Every section label aligns to the column top. Every entry aligns within its column. The invisible grid makes the resume feel <em>structured and intentional</em>.'},
+          {num:3,what:'Small gaps within entries, large gaps between entries',why:'Within each job: title, company, description are very close (same topic). Between jobs: more space (different topic). <em>Space grammar</em> communicates information structure before you read anything.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Design a Contact / About Page',
+      brief:'Design a sidebar-style "About Me" for a portfolio website. Use alignment for structure and proximity to group identity, bio, skills, and contact info.',
+      constraints:['4 distinct groups: identity, bio, skills, contact','All elements must align to a consistent left edge','Group separation must be clear through spacing'],
+      prompt:'Design an "About" sidebar for "Rohan Mehta — Illustrator & Art Director." Include: headshot placeholder, name, title, short 2-sentence bio, 5 skills (Illustration, Typography, Printmaking, Art Direction, Adobe CC), and contact info (email + Instagram).',
+      solution:`<div style="background:#1e1b18;width:240px;padding:28px;border-radius:4px;font-size:12px;margin:0 auto">
+        <div style="width:60px;height:60px;background:#e84f2b;border-radius:50%;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:white">R</div>
+        <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#f0ebe2;margin-bottom:2px">Rohan Mehta</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#e84f2b;margin-bottom:20px">Illustrator & Art Director</div>
+        <div style="height:1px;background:#302c27;margin-bottom:18px"></div>
+        <div style="font-size:12px;color:#b8b0a4;line-height:1.7;margin-bottom:20px">Mumbai-based illustrator with a love for editorial work and handcrafted type. Available for commissions worldwide.</div>
+        <div style="height:1px;background:#302c27;margin-bottom:16px"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#7a7068;margin-bottom:10px">Skills</div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:20px">
+          ${['Illustration','Typography','Printmaking','Art Direction','Adobe CC'].map(s=>`<div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#b8b0a4"><div style="width:3px;height:3px;background:#e84f2b;border-radius:50%;flex-shrink:0"></div>${s}</div>`).join('')}
+        </div>
+        <div style="height:1px;background:#302c27;margin-bottom:16px"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#7a7068;margin-bottom:8px">Contact</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#7a7068;line-height:2">rohan@mehta.in<br>@rohanmehta_art</div>
+      </div>`
+    }
+  },
+  {
+    id:'L11', phase:2, num:'11', title:'Repetition + Hierarchy',
+    subtitle:'Create a consistent system where order is always clear',
+    tag:'Two Principles',
+    theory:`<p class="theory-text">Combining <strong>Repetition</strong> and <strong>Hierarchy</strong> creates design systems — the foundation of all brand identity work. Repetition establishes the recurring elements. Hierarchy establishes their order of importance.</p>
+    <div class="theory-rule"><strong>Hierarchy within the repeated unit:</strong> Every card, every slide, every section should have its own internal hierarchy (L1 → L2 → L3) — AND that hierarchy pattern should repeat identically across all units.</div>
+    <div class="theory-rule"><strong>Global hierarchy between units:</strong> Even when you repeat the same card structure, you can vary size or placement to create a global hierarchy. Featured items can be 2× the size of regular items.</div>
+    <p class="theory-text">This combination is exactly how newspapers, magazines, and websites are designed — a repeating template with a consistent internal hierarchy.</p>`,
+    demos:[
+      {
+        type:'single',
+        html:`<div style="background:#f7f3ed;padding:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#e84f2b;margin-bottom:16px;text-align:center">BLOG · LATEST ARTICLES</div>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px">
+            <div style="background:white;border:1px solid #d8d0c6;overflow:hidden">
+              <div style="height:100px;background:#1a1714;display:flex;align-items:center;justify-content:center;color:#302c27;font-size:28px;font-weight:900;font-family:'Fraunces',serif">FEATURED</div>
+              <div style="padding:16px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#e84f2b;margin-bottom:6px">Design Theory</div>
+                <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#1a1714;margin-bottom:6px;line-height:1.2">Why White Space Is Never Wasted</div>
+                <div style="font-size:11px;color:#6b6258;line-height:1.6">A deep dive into negative space, breathing room, and why the best designers use it intentionally.</div>
+              </div>
+            </div>
+            <div style="background:white;border:1px solid #d8d0c6;overflow:hidden">
+              <div style="height:60px;background:#302c27;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:14px;font-family:'Fraunces',serif;font-weight:700">Article</div>
+              <div style="padding:12px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#e84f2b;margin-bottom:4px">Color</div>
+                <div style="font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:#1a1714;margin-bottom:4px;line-height:1.2">Reading Color Psychology</div>
+                <div style="font-size:10px;color:#6b6258;line-height:1.5">How colors trigger emotion.</div>
+              </div>
+            </div>
+            <div style="background:white;border:1px solid #d8d0c6;overflow:hidden">
+              <div style="height:60px;background:#302c27;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:14px;font-family:'Fraunces',serif;font-weight:700">Article</div>
+              <div style="padding:12px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#e84f2b;margin-bottom:4px">Type</div>
+                <div style="font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:#1a1714;margin-bottom:4px;line-height:1.2">Font Pairing Master Guide</div>
+                <div style="font-size:10px;color:#6b6258;line-height:1.5">Never pick a bad pairing again.</div>
+              </div>
+            </div>
+          </div>
+        </div>`,
+        annotations:[
+          {num:1,what:'Repeating card structure: label → title → excerpt',why:'Every card uses the same hierarchy template: red label (L3) → bold serif title (L1) → small muted excerpt (L2). <em>The pattern repeats, so you only need to learn it once.</em>'},
+          {num:2,what:'Featured card is 2× wider — global hierarchy',why:'The card template repeats, but the featured article is larger. Size creates global hierarchy between cards while the internal hierarchy remains identical.'},
+          {num:3,what:'Consistent red label as repeated element',why:'The exact same red mono label appears in every card at the same position. This <em>repeated anchor element</em> visually ties all cards together as a family.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Design a Product Pricing Table',
+      brief:'Three pricing plans: Basic, Pro, Featured. Use repetition for the card structure and hierarchy to make each plan\'s most important info stand out.',
+      constraints:['All three cards use the same internal structure','Featured plan must feel elevated (global hierarchy)','Price must be the visual L1 on every card'],
+      prompt:'Plans: Basic ($9/mo — 1 user, 5 projects, email support), Pro ($29/mo — 5 users, unlimited projects, priority support), Featured/Team ($79/mo — unlimited users, unlimited projects, 24/7 support, custom domain). Show how repetition + hierarchy work together.',
+      solution:`<div style="background:#0c0b0a;padding:24px;border-radius:4px">
+        <div style="text-align:center;margin-bottom:24px">
+          <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:#f0ebe2">Simple, clear pricing</div>
+          <div style="font-size:12px;color:#7a7068;margin-top:4px">Pick the plan that fits your team</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:10px;align-items:start">
+          ${[
+            {name:'Basic',price:'$9',period:'/mo',features:['1 user','5 projects','Email support'],accent:'#302c27',textAccent:'#b8b0a4',featured:false},
+            {name:'Team',price:'$79',period:'/mo',features:['Unlimited users','Unlimited projects','24/7 support','Custom domain'],accent:'#e84f2b',textAccent:'white',featured:true},
+            {name:'Pro',price:'$29',period:'/mo',features:['5 users','Unlimited projects','Priority support'],accent:'#252119',textAccent:'#b8b0a4',featured:false}
+          ].map(p=>`
+          <div style="background:${p.featured?'#1e1b18':'#161412'};border:${p.featured?'1px solid #e84f2b':'1px solid #252119'};border-radius:4px;padding:${p.featured?'28px 20px':'22px 20px'};${p.featured?'transform:none':''};position:relative">
+            ${p.featured?'<div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#e84f2b;color:white;font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.15em;padding:3px 10px;border-radius:2px;text-transform:uppercase;white-space:nowrap">Most Popular</div>':''}
+            <div style="font-family:JetBrains Mono,monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:${p.featured?'#e84f2b':'#7a7068'};margin-bottom:10px">${p.name}</div>
+            <div style="font-family:Fraunces,serif;font-size:${p.featured?'40px':'34px'};font-weight:900;color:#f0ebe2;line-height:1">${p.price}<span style="font-size:14px;color:#7a7068;font-family:Outfit,sans-serif">${p.period}</span></div>
+            <div style="height:1px;background:#252119;margin:16px 0"></div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+              ${p.features.map(f=>`<div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#b8b0a4"><span style="color:${p.featured?'#e84f2b':'#7a7068'}">✓</span>${f}</div>`).join('')}
+            </div>
+            <div style="background:${p.featured?'#e84f2b':'#252119'};color:${p.featured?'white':'#b8b0a4'};text-align:center;padding:10px;border-radius:3px;font-size:12px;font-weight:700;letter-spacing:0.06em">GET STARTED</div>
+          </div>`).join('')}
+        </div>
+      </div>`
+    }
+  },
+  {
+    id:'L12', phase:2, num:'12', title:'Color + Typography',
+    subtitle:'Make color and fonts speak the same brand language',
+    tag:'Two Principles',
+    theory:`<p class="theory-text"><strong>Color and Typography</strong> must work as a team. Each carries emotional meaning independently — but when they contradict each other, the result feels off.</p>
+    <div class="theory-rule"><strong>Match energy levels:</strong> An aggressive brand with heavy slab fonts should use bold, saturated colors. A luxury brand with delicate serifs should use a restrained, sophisticated palette.</div>
+    <div class="theory-rule"><strong>Use color to reinforce type hierarchy:</strong> Your Level 1 text (headline) might be in your brand's primary color. Level 2 in neutral. Level 3 in muted grey. Color amplifies the hierarchy your type sizes already suggest.</div>
+    <div class="theory-rule"><strong>Limit combinations:</strong> 2 fonts + 3 colors maximum in most designs. Beyond this, coherence breaks down.</div>
+    <p class="theory-text">Test: does your font speak in the same "voice" as your color? A whisper-thin elegant typeface in neon green sends two completely different messages.</p>`,
+    demos:[
+      {
+        type:'split',
+        left:{
+          label:'bad',
+          title:'❌ Color and font speak different languages',
+          html:`<div style="background:#ff3366;padding:28px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px">
+            <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:0.3em;color:rgba(255,255,255,0.7);font-style:italic">Maison Verdière</div>
+            <div style="font-family:Georgia,serif;font-size:24px;font-style:italic;color:white;font-weight:300">Fine Dining</div>
+            <div style="font-family:Georgia,serif;font-size:12px;color:rgba(255,255,255,0.8);font-style:italic;line-height:1.6;max-width:200px">An intimate Parisian dining experience in the heart of London</div>
+            <div style="background:yellow;color:#333;font-size:12px;font-weight:900;padding:8px 18px;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;border-radius:2px">BOOK A TABLE</div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.5);font-family:'JetBrains Mono',monospace;margin-top:8px">← Neon pink + italic serif = wrong energy</div>
+          </div>`
+        },
+        right:{
+          label:'good',
+          title:'✓ Color and typography aligned to brand',
+          html:`<div style="background:#0e0c09;padding:28px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.3em;color:#9a7840;text-transform:uppercase">Maison Verdière</div>
+            <div style="font-family:'Fraunces',serif;font-size:28px;font-style:italic;color:#f0ebe2;font-weight:400;line-height:1.1">Fine Dining</div>
+            <div style="width:30px;height:1px;background:#9a7840;margin:4px 0"></div>
+            <div style="font-family:'Outfit',sans-serif;font-size:12px;color:#8a8070;line-height:1.6;max-width:200px">An intimate Parisian dining experience in the heart of London</div>
+            <div style="border:1px solid #9a7840;color:#9a7840;font-size:11px;font-weight:600;padding:9px 22px;letter-spacing:0.18em;text-transform:uppercase;margin-top:8px;font-family:'JetBrains Mono',monospace">BOOK A TABLE</div>
+          </div>`
+        },
+        annotations:[
+          {num:1,what:'Deep black background + warm muted gold',why:'Near-black communicates <em>intimacy, sophistication, premium</em>. The muted gold replaces standard yellow/orange — it\'s the color of candlelight, of heritage, of luxury that doesn\'t shout.'},
+          {num:2,what:'Fraunces italic serif for the restaurant name',why:'Italic serifs carry a <em>Parisian editorial voice</em> — think French fashion magazines and fine menu cards. The font literally makes you feel the brand before reading the words.'},
+          {num:3,what:'Gold mono outlined CTA button',why:'An outlined (ghost) button in gold says "we don\'t need to grab your attention." The restrained CTA matches the <em>understated luxury</em> of the overall palette and typography.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Brand Two Opposite Companies',
+      brief:'Apply matching color + typography to two brands with completely opposite personalities.',
+      constraints:['Each brand: 1 background, 1 accent, 1 headline font, 1 body font','Color and font must speak the same brand language','Show a short logo area + tagline + one CTA'],
+      prompt:'Brand 1: "ROAR" — a legal tech startup disrupting the law industry. Young, aggressive, anti-establishment. Audience: tech-savvy lawyers under 35. Brand 2: "Hargreaves & Sons" — 150-year-old private banking firm. Established, conservative, ultra-premium. Audience: high-net-worth individuals 50+.',
+      solution:`<div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:#0a0a0a;padding:28px;border-radius:4px;border-left:4px solid #c8f400">
+          <div style="font-family:'Outfit',sans-serif;font-size:28px;font-weight:900;color:#f0ebe2;letter-spacing:-0.02em;text-transform:uppercase;margin-bottom:4px">ROAR</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#c8f400;margin-bottom:12px">Legal Tech · Reimagined</div>
+          <div style="font-size:13px;color:#7a7068;margin-bottom:20px;line-height:1.6">The law firm model is broken. We built the alternative — faster, smarter, cheaper.</div>
+          <div style="background:#c8f400;color:#0a0a0a;font-weight:900;font-size:12px;padding:10px 22px;display:inline-block;letter-spacing:0.08em;text-transform:uppercase">START YOUR CASE →</div>
+        </div>
+        <div style="background:#f5f0e8;padding:28px;border-radius:4px;border-top:2px solid #9a7840">
+          <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#1a1410;letter-spacing:0.02em;margin-bottom:2px;font-style:italic">Hargreaves & Sons</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.25em;text-transform:uppercase;color:#9a7840;margin-bottom:14px">Private Banking · Est. 1874</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:12px;color:#6b5838;margin-bottom:20px;line-height:1.7;border-left:1px solid #d8c8a8;padding-left:12px">Preserving and growing generational wealth for distinguished families since 1874.</div>
+          <div style="border:1px solid #9a7840;color:#9a7840;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;padding:9px 20px;display:inline-block;text-transform:uppercase">REQUEST A CONSULTATION</div>
+        </div>
+      </div>`
+    }
+  },
+
+  /* ── PHASE 3: THREE PRINCIPLES ── */
+  {
+    id:'L13', phase:3, num:'13', title:'Balance + Contrast + Hierarchy',
+    subtitle:'The holy trinity of professional layout design',
+    tag:'Three Principles',
+    theory:`<p class="theory-text">These three principles form the core of almost every professional layout. Used together, they answer three critical questions simultaneously:</p>
+    <div class="theory-rule"><strong>Balance</strong> answers: "Does this feel stable?"</div>
+    <div class="theory-rule"><strong>Contrast</strong> answers: "What stands out?"</div>
+    <div class="theory-rule"><strong>Hierarchy</strong> answers: "What do I read first?"</div>
+    <p class="theory-text">In practice, a designer working on a magazine layout is simultaneously thinking: "Is this page balanced? Does the most important story have the most contrast? Is the reading order obvious?" All three questions, one decision.</p>
+    <p class="theory-text">The synergy: high-contrast elements naturally create hierarchy. Distributing high-contrast elements thoughtfully creates balance. Balance enforces a cleaner hierarchy. They reinforce each other.</p>`,
+    demos:[
+      {
+        type:'single',
+        html:`<div style="background:#f5f0e8;display:flex;min-height:280px;overflow:hidden">
+          <div style="flex:1.4;background:#1a1714;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:28px">
+            <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom,transparent 20%,rgba(26,23,20,0.95) 80%)"></div>
+            <div style="position:relative;z-index:1">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:#e84f2b;margin-bottom:6px">Cover Story</div>
+              <div style="font-family:'Fraunces',serif;font-size:26px;font-weight:900;color:white;line-height:1.1;margin-bottom:8px">The Quiet Revolution in Urban Design</div>
+              <div style="font-size:11px;color:#9a9088;line-height:1.6">How a generation of architects is reshaping cities with green infrastructure</div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <div style="flex:1;padding:20px;border-bottom:1px solid #d8d0c6;display:flex;flex-direction:column;justify-content:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#e84f2b;margin-bottom:4px">Feature</div>
+              <div style="font-family:'Fraunces',serif;font-size:14px;font-weight:700;color:#1a1714;margin-bottom:4px;line-height:1.2">Inside the World's Most Sustainable Office</div>
+              <div style="font-size:10px;color:#6b6258;line-height:1.5">Amsterdam's new district generates more energy than it consumes</div>
+            </div>
+            <div style="flex:1;padding:20px;background:white;display:flex;flex-direction:column;justify-content:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#e84f2b;margin-bottom:4px">Interview</div>
+              <div style="font-family:'Fraunces',serif;font-size:14px;font-weight:700;color:#1a1714;margin-bottom:4px;line-height:1.2">Priya Nair on Designing for Climate</div>
+              <div style="font-size:10px;color:#6b6258;line-height:1.5">The award-winning architect on what cities must do next</div>
+            </div>
+          </div>
+        </div>`,
+        annotations:[
+          {num:1,what:'Dark hero image — maximum contrast → L1 hierarchy',why:'The dark-background cover story has the highest contrast on the page. This makes it the undisputed L1 element — you look here first. <em>Three principles in one decision.</em>'},
+          {num:2,what:'Wide left / narrower right — asymmetric balance',why:'The cover story gets 1.4× the width of the sidebar. The large dark area (heavy) is balanced by the two white cards on the right (lighter, but two items = more visual weight than one).'},
+          {num:3,what:'Two right-side cards at equal size — balance within balance',why:'The sidebar\'s two stories are equal size, creating internal balance within the right column. This nested balance contributes to the overall stable feeling of the whole layout.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Design a Product Landing Hero',
+      brief:'A SaaS product landing page hero. One headline, one subhead, one CTA, one product screenshot placeholder, stats. Apply all three principles.',
+      constraints:['Clear L1 → L2 → L3 hierarchy','High contrast on the most important element','Layout must feel balanced — not randomly placed'],
+      prompt:'Product: "Pulse" — team communication app. Headline: "Stop switching between 12 apps." Subhead: "Pulse unifies your team\'s messages, tasks, and docs in one focused workspace." CTA: "Start for free." Stats: 40,000 teams, 4.9 stars, SOC 2 certified. There\'s also a product screenshot (grey placeholder).',
+      solution:`<div style="background:#0c0b0a;padding:48px 40px;border-radius:4px;display:flex;gap:40px;align-items:center;flex-wrap:wrap;min-height:280px">
+        <div style="flex:1;min-width:240px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#e84f2b;margin-bottom:14px">Team Communication · Reimagined</div>
+          <div style="font-family:'Fraunces',serif;font-size:clamp(28px,4vw,44px);font-weight:900;color:#f0ebe2;line-height:1.05;margin-bottom:14px">Stop switching<br>between <em style="color:#e84f2b;font-style:italic">12 apps.</em></div>
+          <div style="font-size:14px;color:#7a7068;line-height:1.75;margin-bottom:28px;max-width:380px">Pulse unifies your team's messages, tasks, and docs in one focused workspace.</div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px">
+            <div style="background:#e84f2b;color:white;font-weight:700;font-size:13px;padding:12px 24px;border-radius:4px;letter-spacing:0.04em">Start for free →</div>
+            <div style="font-size:12px;color:#7a7068">No credit card required</div>
+          </div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap">
+            <div><div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#f0ebe2">40,000+</div><div style="font-size:10px;color:#7a7068;font-family:'JetBrains Mono',monospace">TEAMS</div></div>
+            <div><div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#d4a017">4.9 ★</div><div style="font-size:10px;color:#7a7068;font-family:'JetBrains Mono',monospace">RATING</div></div>
+            <div><div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#1db87a">SOC 2</div><div style="font-size:10px;color:#7a7068;font-family:'JetBrains Mono',monospace">CERTIFIED</div></div>
+          </div>
+        </div>
+        <div style="flex:0 0 220px;height:180px;background:#1e1b18;border:1px solid #302c27;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#402e27;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em">[ PRODUCT SCREENSHOT ]</div>
+      </div>`
+    }
+  },
+  {
+    id:'L14', phase:3, num:'14', title:'Proximity + Repetition + Color',
+    subtitle:'Build a complete brand system from first principles',
+    tag:'Three Principles',
+    theory:`<p class="theory-text">This combination produces <strong>brand systems</strong>. Proximity groups your brand's information into recognizable patterns. Repetition ensures those patterns appear consistently everywhere. Color gives the system an instant emotional signature.</p>
+    <p class="theory-text">This is how companies like Airbnb, Apple, and Stripe maintain visual consistency across thousands of touchpoints — from a billboard to a phone notification to an email receipt.</p>
+    <div class="theory-rule"><strong>Proximity creates the "atom":</strong> One card, one post, one notification — the smallest repeating unit of your system.</div>
+    <div class="theory-rule"><strong>Repetition creates the "molecule":</strong> The same atom repeated across surfaces: website → app → print → email.</div>
+    <div class="theory-rule"><strong>Color creates instant recognition:</strong> When you see a specific color, you know the brand — even before you see the logo.</div>`,
+    demos:[
+      {
+        type:'single',
+        html:`<div style="background:#f0ede8;padding:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#7a7068;margin-bottom:16px;text-align:center">Brand System — 3 Surfaces, 1 Identity</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <div style="background:#0e1c0e;padding:18px;border-radius:4px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:0.2em;text-transform:uppercase;color:#4aaa4a;margin-bottom:8px">— App notification</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <div style="width:8px;height:8px;background:#4aaa4a;border-radius:50%;flex-shrink:0"></div>
+                <div style="font-size:11px;font-weight:700;color:#d8f0d8">New message from Kenji</div>
+              </div>
+              <div style="font-size:10px;color:#6aaa6a;line-height:1.5;padding-left:16px">"Can we review the Q3 report at 3pm?"</div>
+            </div>
+            <div style="background:white;padding:18px;border-radius:4px;border:1px solid #d8d0c6">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:0.2em;text-transform:uppercase;color:#7a7068;margin-bottom:8px">— Email header</div>
+              <div style="background:#0e1c0e;padding:10px 14px;border-radius:3px;margin-bottom:8px;display:flex;align-items:center;gap:8px">
+                <div style="width:8px;height:8px;background:#4aaa4a;border-radius:50%;flex-shrink:0"></div>
+                <div style="font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:white">Verdure</div>
+              </div>
+              <div style="font-size:10px;color:#6b6258;line-height:1.5">Your weekly summary is ready. 3 new updates.</div>
+            </div>
+            <div style="background:#0e1c0e;padding:18px;border-radius:4px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:0.2em;text-transform:uppercase;color:#4aaa4a;margin-bottom:8px">— Dashboard stat card</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#4aaa4a;margin-bottom:4px">Active projects</div>
+              <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:#d8f0d8;margin-bottom:4px">24</div>
+              <div style="font-size:10px;color:#6aaa6a">↑ 4 new this week</div>
+            </div>
+          </div>
+        </div>`,
+        annotations:[
+          {num:1,what:'Deep forest green — the brand\'s signature color',why:'The same deep green (#0e1c0e) appears as background in all three surfaces. Even without a logo, you immediately recognize this as the same brand. <em>Color = identity.</em>'},
+          {num:2,what:'Repeating proximity pattern: label → content → detail',why:'Every surface uses the same structure: small mono label → main content → supporting detail. The pattern repeats across app, email, and dashboard. Different content, same DNA.'},
+          {num:3,what:'Consistent accent green for all interactive/live elements',why:'The bright #4aaa4a appears on: the notification dot, the stat label, the email icon. It signals "active, live, interactive" — always the same color, always the same role.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Design a 3-Surface Brand Kit',
+      brief:'Create a consistent visual identity across a business card, a social media post, and a simple email header for one brand.',
+      constraints:['Same accent color must appear on all 3 surfaces','Same typographic hierarchy on all 3 surfaces','Proximity groups must follow the same internal structure'],
+      prompt:'Brand: "Forma" — a minimalist architecture studio. Values: precision, restraint, quality. Design how this brand should look as: (1) a business card for founder Elias Park, (2) an Instagram post announcing a new project, (3) the header of their monthly newsletter.',
+      solution:`<div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:#f5f0e8;padding:20px 28px;border-radius:4px;max-width:380px;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid #1a1714">
+          <div><div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#1a1714">Elias Park</div><div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:#e84f2b;margin-top:2px">Principal Architect</div><div style="font-size:10px;color:#6b6258;margin-top:8px;font-family:'JetBrains Mono',monospace">elias@forma.studio</div></div>
+          <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:#d8d0c6;letter-spacing:-0.02em">F</div>
+        </div>
+        <div style="background:#1a1714;padding:28px;border-radius:4px;max-width:280px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 auto">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:#e84f2b">New Project</div>
+          <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#f0ebe2;line-height:1.1">House on the<br>Hill — Oslo</div>
+          <div style="width:24px;height:1px;background:#e84f2b;margin:4px 0"></div>
+          <div style="font-size:10px;color:#7a7068">600m² · Private Residence · 2025</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#e84f2b;margin-top:6px">@forma.studio</div>
+        </div>
+        <div style="background:#f5f0e8;padding:16px 24px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d8d0c6">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:900;color:#1a1714">Forma</div>
+            <div style="width:1px;height:20px;background:#d8d0c6"></div>
+            <div style="font-size:11px;color:#6b6258">Monthly Studio Notes</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#e84f2b">March 2025</div>
+        </div>
+      </div>`
+    }
+  },
+  {
+    id:'L15', phase:3, num:'15', title:'All Principles Together',
+    subtitle:'The complete designer\'s toolbox in a single design',
+    tag:'Three Principles',
+    theory:`<p class="theory-text">Real-world professional design uses <em>all eight principles simultaneously</em>. At this level, you stop thinking about principles individually and start thinking about the design as a whole — asking "does this work?" and trusting your trained eye to diagnose <em>why</em> it does or doesn't.</p>
+    <div class="theory-rule"><strong>Design audit method:</strong> For any design you create, ask: Balance ✓? Contrast ✓? Alignment ✓? Proximity ✓? Repetition ✓? Hierarchy ✓? Color ✓? Typography ✓? Each ✗ is a specific thing to fix.</div>
+    <p class="theory-text">The goal is not to think "now I'll apply balance, now contrast" — the goal is to internalize these so deeply they become instinct. That instinct is what separates professional designers from beginners.</p>`,
+    demos:[
+      {
+        type:'single',
+        html:`<div style="background:#0c0b0a;padding:32px;min-height:300px">
+          <div style="border-bottom:1px solid #252119;padding-bottom:20px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:32px;height:32px;background:#e84f2b;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);flex-shrink:0"></div>
+              <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#f0ebe2">Apex Studio</div>
+            </div>
+            <div style="display:flex;gap:16px">
+              <div style="font-size:12px;color:#7a7068">Work</div>
+              <div style="font-size:12px;color:#7a7068">About</div>
+              <div style="font-size:12px;color:#7a7068">Contact</div>
+              <div style="background:#e84f2b;color:white;font-size:11px;font-weight:700;padding:6px 14px;border-radius:3px;letter-spacing:0.05em">Hire Us</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap">
+            <div style="flex:1;min-width:240px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#e84f2b;margin-bottom:12px">Creative Studio · Est. 2018</div>
+              <div style="font-family:'Fraunces',serif;font-size:clamp(28px,5vw,42px);font-weight:900;color:#f0ebe2;line-height:1.05;margin-bottom:14px">We build brands that <em style="color:#e84f2b;font-style:italic">people remember</em></div>
+              <div style="font-size:13px;color:#7a7068;line-height:1.75;margin-bottom:24px;max-width:340px">Branding, digital, and environmental design for ambitious companies building the next chapter of their industry.</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div style="background:#e84f2b;color:white;font-weight:700;font-size:12px;padding:11px 22px;border-radius:3px;letter-spacing:0.04em">See Our Work →</div>
+                <div style="border:1px solid #302c27;color:#b8b0a4;font-size:12px;padding:11px 22px;border-radius:3px">Our Story</div>
+              </div>
+            </div>
+            <div style="flex:0 0 auto;display:flex;flex-direction:column;gap:8px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div style="background:#1e1b18;padding:16px;border-radius:4px;text-align:center;border-top:2px solid #e84f2b">
+                  <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:#f0ebe2">140+</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.1em;color:#7a7068;margin-top:3px;text-transform:uppercase">Clients</div>
+                </div>
+                <div style="background:#1e1b18;padding:16px;border-radius:4px;text-align:center;border-top:2px solid #d4a017">
+                  <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:#f0ebe2">7yr</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.1em;color:#7a7068;margin-top:3px;text-transform:uppercase">Experience</div>
+                </div>
+              </div>
+              <div style="background:#1e1b18;padding:16px;border-radius:4px;display:flex;gap:10px;align-items:center">
+                <div style="width:36px;height:36px;border-radius:50%;background:#302c27;flex-shrink:0"></div>
+                <div><div style="font-size:12px;font-weight:600;color:#f0ebe2">Rated 4.9/5</div><div style="font-size:10px;color:#7a7068">from 80+ reviews</div></div>
+              </div>
+            </div>
+          </div>
+        </div>`,
+        annotations:[
+          {num:1,what:'BALANCE: asymmetric — text left, stats right',why:'Heavy text column on left balanced by stats cluster on right. The two stat cards + review card collectively match the weight of the long headline + paragraph.'},
+          {num:2,what:'CONTRAST: red headline italic vs. grey body vs. dark background',why:'Three-tier color contrast. Background black → headline white → body muted grey. The red italic "people remember" is the highest-contrast phrase — your eye finds it in 0.1 seconds.'},
+          {num:3,what:'HIERARCHY: brand label → headline → sub → CTAs → stats',why:'5-level hierarchy: label (L3) → headline (L1) → tagline (L2) → CTAs (action) → stats (proof). Reading order is instinctive. You could remove the label and still know exactly what this page does.'},
+          {num:4,what:'REPETITION + PROXIMITY: stat cards as a system',why:'All stat cards repeat: dark background, number, label. Together they form one proximity group (visual stats). The repeated top border in different colors adds system personality within repetition.'}
+        ]
+      }
+    ],
+    practice:{
+      title:'Design a Full Portfolio Case Study Card',
+      brief:'Apply all 8 principles to design a case study card for a design portfolio. Every principle must be visible.',
+      constraints:['All 8 principles applied — be ready to name each one','No principle should feel forced — everything must serve the design','Include: project name, client, your role, key result, brief description, and a CTA'],
+      prompt:'Case study: "Rebranding Verdant Bank" — Client: Verdant Bank (sustainable fintech). Your role: Lead Brand Designer. Key result: 40% increase in brand recognition after rebrand. Project scope: Full brand identity — logo, color system, typography, digital assets. Create a portfolio card that makes this achievement feel impressive and professional.',
+      solution:`<div style="background:#f5f0e8;border-radius:4px;overflow:hidden;max-width:520px;margin:0 auto;border:1px solid #d8d0c6">
+        <div style="background:#1e3d2f;padding:28px;position:relative;overflow:hidden">
+          <div style="position:absolute;right:-20px;top:-20px;font-family:'Fraunces',serif;font-size:120px;font-weight:900;color:#152e22;line-height:1;pointer-events:none">01</div>
+          <div style="position:relative;z-index:1">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:#4aaa6a;margin-bottom:8px">Brand Identity · 2024</div>
+            <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:#f0ebe2;line-height:1.1;margin-bottom:6px">Rebranding<br>Verdant Bank</div>
+            <div style="font-size:11px;color:#8aaa8a">Lead Brand Designer · Verdant Bank</div>
+          </div>
+        </div>
+        <div style="padding:24px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;background:rgba(74,170,106,0.08);border:1px solid rgba(74,170,106,0.2);border-radius:4px;padding:12px 14px">
+            <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:#1e3d2f;line-height:1">+40%</div>
+            <div style="font-size:12px;color:#4a7c59;line-height:1.5">Brand recognition<br>increase post-rebrand</div>
+          </div>
+          <div style="font-size:12px;color:#6b6258;line-height:1.75;margin-bottom:20px">Full brand identity redesign including logo system, color palette, typography standards, and a 60-page digital brand guideline. Rolled out across 140 touchpoints in 12 weeks.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px">
+            ${['Brand Identity','Logo Design','Color System','Typography','Brand Guidelines'].map(t=>`<span style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.08em;background:#eae5dd;color:#6b6258;padding:4px 8px;border-radius:2px">${t}</span>`).join('')}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:11px;color:#9a8a74;font-family:'JetBrains Mono',monospace">VIEW CASE STUDY →</div>
+            <div style="width:32px;height:32px;background:#1e3d2f;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4aaa6a;font-size:14px">→</div>
+          </div>
+        </div>
+      </div>`
+    }
+  },
+
+  /* ── PHASE 4: ADVANCED CHALLENGES ── */
+  {
+    id:'CHALLENGE', phase:4, num:'★', title:'Random Challenges',
+    subtitle:'Test your skills with randomly generated briefs using mixed principles',
+    tag:'Advanced Practice',
+    isChallenge:true
+  }
+];
+
+/* ═══════════════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════════════ */
+const state = {
+  completed: JSON.parse(localStorage.getItem('ds_completed') || '[]'),
+  current: null
+};
+function saveState(){localStorage.setItem('ds_completed',JSON.stringify(state.completed));}
+
+/* ═══════════════════════════════════════════════════════════════════
+   NAV BUILD
+═══════════════════════════════════════════════════════════════════ */
+function buildNav(){
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '';
+  const phases = [{n:1,label:'Phase 1 — Solo Principles',color:'var(--phase1)'},{n:2,label:'Phase 2 — Two Principles',color:'var(--phase2)'},{n:3,label:'Phase 3 — Three Principles',color:'var(--phase3)'},{n:4,label:'Advanced Challenges',color:'var(--phase4)'}];
+  phases.forEach(ph=>{
+    const header = document.createElement('div');
+    header.className='phase-header';
+    header.innerHTML=`<div class="phase-dot" style="background:${ph.color}"></div><span style="color:${ph.color}">${ph.label}</span>`;
+    nav.appendChild(header);
+    CURRICULUM.filter(l=>l.phase===ph.n).forEach(lesson=>{
+      const item=document.createElement('div');
+      item.className='nav-item'+(state.completed.includes(lesson.id)?' done':'')+(state.current===lesson.id?' active':'');
+      item.id='nav-'+lesson.id;
+      item.innerHTML=`<span class="nav-num">${lesson.num}</span>${lesson.title}<div class="nav-check">✓</div>`;
+      item.onclick=()=>showLesson(lesson.id);
+      nav.appendChild(item);
+    });
+  });
+}
+
+function updateProgress(){
+  const total=CURRICULUM.length;
+  const done=state.completed.length;
+  document.getElementById('progress-text').textContent=`${done} / ${total}`;
+  document.getElementById('progress-fill').style.width=`${(done/total)*100}%`;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CURRICULUM GRID BUILD (HOME)
+═══════════════════════════════════════════════════════════════════ */
+function buildCurriculumGrids(){
+  [1,2,3,4].forEach(ph=>{
+    const grid=document.getElementById('grid-phase'+ph);
+    if(!grid)return;
+    grid.innerHTML='';
+    CURRICULUM.filter(l=>l.phase===ph).forEach(lesson=>{
+      const card=document.createElement('div');
+      card.className=`lesson-card lc-phase${ph}`+(state.completed.includes(lesson.id)?' done':'');
+      card.id='card-'+lesson.id;
+      card.innerHTML=`
+        <div class="lc-num">${lesson.isChallenge?'★ ADVANCED':('Lesson '+lesson.num)}</div>
+        <div class="lc-title">${lesson.title}</div>
+        <div class="lc-sub">${lesson.subtitle}</div>
+        <span class="lc-tag tag-p${ph}">${lesson.tag}</span>
+        <div class="lc-done-badge">✓</div>
+      `;
+      card.onclick=()=>showLesson(lesson.id);
+      grid.appendChild(card);
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LESSON RENDERER
+═══════════════════════════════════════════════════════════════════ */
+function showLesson(id){
+  // Hide home, hide all lessons
+  document.getElementById('screen-home').style.display='none';
+  document.querySelectorAll('.lesson-screen').forEach(s=>{s.classList.remove('active');s.style.display='none';});
+
+  state.current=id;
+
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(n=>{n.classList.remove('active');});
+  const navItem=document.getElementById('nav-'+id);
+  if(navItem){navItem.classList.add('active');navItem.scrollIntoView({block:'nearest'});}
+
+  // Check if screen exists, if not render it
+  let screen=document.getElementById('screen-'+id);
+  if(!screen){
+    const lesson=CURRICULUM.find(l=>l.id===id);
+    if(!lesson)return;
+    screen=renderLesson(lesson);
+    document.getElementById('lesson-container').appendChild(screen);
+  }
+  screen.style.display='block';
+  screen.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  buildNav();
+  updateProgress();
+}
+
+function goHome(){
+  document.querySelectorAll('.lesson-screen').forEach(s=>{s.classList.remove('active');s.style.display='none';});
+  document.getElementById('screen-home').style.display='block';
+  state.current=null;
+  buildNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function getAdjacentLesson(id,dir){
+  const idx=CURRICULUM.findIndex(l=>l.id===id);
+  if(dir==='prev'&&idx>0)return CURRICULUM[idx-1].id;
+  if(dir==='next'&&idx<CURRICULUM.length-1)return CURRICULUM[idx+1].id;
+  return null;
+}
+
+function renderLesson(lesson){
+  const screen=document.createElement('div');
+  screen.className='lesson-screen';
+  screen.id='screen-'+lesson.id;
+  screen.style.display='none';
+
+  if(lesson.isChallenge){
+    screen.innerHTML=renderChallengeScreen();
+    setTimeout(()=>{initChallenge(screen);},100);
+    return screen;
+  }
+
+  const phaseColors=['','var(--phase1)','var(--phase2)','var(--phase3)','var(--phase4)'];
+  const prevId=getAdjacentLesson(lesson.id,'prev');
+  const nextId=getAdjacentLesson(lesson.id,'next');
+
+  let demosHtml='';
+  if(lesson.demos){
+    lesson.demos.forEach(demo=>{
+      demosHtml+=`<div class="section-title">Design Example</div>`;
+      if(demo.type==='split'){
+        demosHtml+=`
+        <div class="demo-container">
+          <div class="demo-header">
+            <span class="demo-title-text">👁 Visual Comparison — Bad vs. Good</span>
+          </div>
+          <div class="demo-split">
+            <div class="demo-half">
+              <span class="demo-half-label label-bad">❌ BAD</span>
+              <div style="font-size:11px;color:var(--text3);margin-bottom:12px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em">${demo.left.title}</div>
+              ${demo.left.html}
+            </div>
+            <div class="demo-half">
+              <span class="demo-half-label label-good">✓ GOOD</span>
+              <div style="font-size:11px;color:var(--text3);margin-bottom:12px;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em">${demo.right.title}</div>
+              ${demo.right.html}
+            </div>
+          </div>
+          <div style="padding:20px 24px;border-top:1px solid var(--border)">
+            <div class="section-title" style="margin-bottom:0;cursor:pointer" onclick="toggleAnnotations('ann-${lesson.id}')">🎓 Why these choices were made — click to expand ▾</div>
+            <div id="ann-${lesson.id}" class="ann-panel">
+              ${demo.annotations.map(a=>`<div class="ann-item"><div class="ann-num">${a.num}</div><div class="ann-content"><div class="ann-what">${a.what}</div><div class="ann-why">${a.why}</div></div></div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      } else {
+        demosHtml+=`
+        <div class="demo-container">
+          <div class="demo-header"><span class="demo-title-text">👁 Design Example — Annotated</span></div>
+          <div class="demo-canvas">${demo.html}</div>
+          <div style="padding:20px 24px;border-top:1px solid var(--border)">
+            <div class="section-title" style="margin-bottom:0;cursor:pointer" onclick="toggleAnnotations('ann-${lesson.id}')">🎓 Why these choices were made — click to expand ▾</div>
+            <div id="ann-${lesson.id}" class="ann-panel">
+              ${demo.annotations.map(a=>`<div class="ann-item"><div class="ann-num">${a.num}</div><div class="ann-content"><div class="ann-what">${a.what}</div><div class="ann-why">${a.why}</div></div></div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      }
+    });
+  }
+
+  const practice=lesson.practice;
+  const practiceHtml=practice?`
+    <div class="section-title">Practice Exercise</div>
+    <div class="practice-block">
+      <div class="practice-header">
+        <div class="practice-icon">✏️</div>
+        <div>
+          <span class="practice-brief-label">Your Task</span>
+          <div class="practice-title">${practice.title}</div>
+          <div class="practice-desc">${practice.brief}</div>
+        </div>
+      </div>
+      <div class="practice-constraints">
+        ${practice.constraints.map(c=>`<span class="constraint-tag">📌 ${c}</span>`).join('')}
+      </div>
+      <div class="practice-work-area">
+        <div class="practice-prompt">${practice.prompt}</div>
+        <button class="reveal-btn" onclick="revealSolution('sol-${lesson.id}',this)">
+          <span>👁 Reveal Solution Design</span><span style="font-size:10px;opacity:0.6;margin-left:4px">(Try it yourself first!)</span>
+        </button>
+        <div class="solution-block" id="sol-${lesson.id}">
+          <span class="solution-label">✓ Solution Design + Explanation</span>
+          ${practice.solution}
+        </div>
+      </div>
+    </div>
+  `:'';
+
+  const isDone=state.completed.includes(lesson.id);
+
+  screen.innerHTML=`
+    <div class="lesson-topbar">
+      <div class="lesson-topbar-left">
+        <button class="topbar-btn" onclick="goHome()">← All Lessons</button>
+        <span class="breadcrumb">Phase ${lesson.phase}</span>
+        <span class="lesson-phase-badge" style="background:${phaseColors[lesson.phase]}22;color:${phaseColors[lesson.phase]};font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;padding:3px 10px;border-radius:2px">${lesson.tag}</span>
+      </div>
+      <div class="lesson-nav-btns">
+        ${prevId?`<button class="topbar-btn" onclick="showLesson('${prevId}')">← Prev</button>`:''}
+        ${nextId?`<button class="topbar-btn primary" onclick="showLesson('${nextId}')">Next →</button>`:''}
+      </div>
+    </div>
+    <div class="lesson-body">
+      <div class="lesson-header">
+        <span class="lesson-phase-label" style="color:${phaseColors[lesson.phase]}">Lesson ${lesson.num} — Phase ${lesson.phase}</span>
+        <h1 class="lesson-title">${lesson.title}</h1>
+        <p class="lesson-subtitle">${lesson.subtitle}</p>
+      </div>
+
+      <div class="section-title">The Concept</div>
+      <div class="theory-block">${lesson.theory}</div>
+
+      ${demosHtml}
+      ${practiceHtml}
+
+      <button class="complete-lesson-btn${isDone?' done':''}" id="complete-${lesson.id}" onclick="completeLesson('${lesson.id}')">
+        ${isDone?'✓ Lesson Completed':'✓ Mark as Complete & Continue'}
+      </button>
+    </div>
+  `;
+  return screen;
+}
+
+function toggleAnnotations(id){
+  const el=document.getElementById(id);
+  if(el)el.classList.toggle('show');
+}
+
+function revealSolution(id,btn){
+  const el=document.getElementById(id);
+  if(el){
+    el.classList.add('show');
+    btn.style.display='none';
+  }
+}
+
+function completeLesson(id){
+  if(!state.completed.includes(id)){
+    state.completed.push(id);
+    saveState();
+  }
+  const btn=document.getElementById('complete-'+id);
+  if(btn){btn.textContent='✓ Lesson Completed';btn.classList.add('done');}
+  document.querySelectorAll('#nav-'+id).forEach(n=>n.classList.add('done'));
+  const card=document.getElementById('card-'+id);
+  if(card)card.classList.add('done');
+  updateProgress();
+
+  // Auto advance
+  const nextId=getAdjacentLesson(id,'next');
+  if(nextId){
+    setTimeout(()=>showLesson(nextId),600);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ADVANCED CHALLENGE SCREEN
+═══════════════════════════════════════════════════════════════════ */
+const PRINCIPLES=[
+  {name:'Balance',color:'#e84f2b',desc:'distribute visual weight'},
+  {name:'Contrast',color:'#d4a017',desc:'create dramatic differences'},
+  {name:'Alignment',color:'#3b9eff',desc:'connect elements to a grid'},
+  {name:'Proximity',color:'#1db87a',desc:'group related items'},
+  {name:'Repetition',color:'#9b72f0',desc:'create consistent systems'},
+  {name:'Hierarchy',color:'#ff8c42',desc:'guide reading order'},
+  {name:'Color Theory',color:'#e84f2b',desc:'use hue strategically'},
+  {name:'Typography',color:'#a0c878',desc:'choose fonts with purpose'}
+];
+
+const BRIEFS=[
+  'Design a landing page hero for a mental wellness app called "Stillness." Audience: stressed adults 25–45. Tone: calm, safe, supportive.',
+  'Create a social media campaign post for a coffee brand launching a new dark roast. Audience: specialty coffee enthusiasts. Tone: bold, artisan, unapologetic.',
+  'Design a poster for a jazz festival called "Blue Notes." Audience: music lovers 30–60. Tone: sophisticated, atmospheric, nostalgic.',
+  'Design a business card for a data scientist named Fatima Al-Rashid. Company: Cipher Analytics. Tone: precise, intelligent, modern.',
+  'Create a product card for an eco-friendly water bottle called "Ripple." Audience: athletes + environmentally conscious consumers. Tone: clean, active, responsible.',
+  'Design an event invitation for a rooftop gallery opening. Artist: "Mira Solano." Tone: avant-garde, exclusive, mysterious.',
+  'Design a newsletter header for a weekly tech briefing called "Signal." Audience: startup founders and VCs. Tone: sharp, credible, efficient.',
+  'Create a packaging label for a small-batch hot sauce called "Inferno." Audience: foodies and heat enthusiasts. Tone: fearless, authentic, bold.',
+  'Design a "404 error page" for a design studio. Tone: creative, self-aware, witty. Must still communicate they\'re a professional studio.',
+  'Design a testimonial card for a UX agency website. Include: quote, name, title, company, star rating. Tone: trustworthy, professional, warm.'
+];
+
+function renderChallengeScreen(){
+  return `
+    <div class="lesson-topbar">
+      <div class="lesson-topbar-left">
+        <button class="topbar-btn" onclick="goHome()">← All Lessons</button>
+        <span class="lesson-phase-badge" style="background:rgba(155,114,240,0.15);color:#9b72f0;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;padding:3px 10px;border-radius:2px">Advanced Practice</span>
+      </div>
+    </div>
+    <div class="lesson-body">
+      <div class="lesson-header">
+        <span class="lesson-phase-label" style="color:var(--phase4)">Phase 4 — Advanced Challenges</span>
+        <h1 class="lesson-title">Random Design Challenges</h1>
+        <p class="lesson-subtitle">Each click generates a new brief with a random combination of 3–5 principles. No two challenges are the same.</p>
+      </div>
+
+      <div class="challenge-generator">
+        <div class="challenge-gen-header">
+          <div class="gen-title">🎲 Challenge Generator</div>
+          <div class="gen-sub">Click generate to get a new random combination of principles + a real client brief</div>
+        </div>
+        <div class="gen-body">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Principles for this challenge:</div>
+          <div class="challenge-principles-display" id="ch-pills">
+            <span style="font-size:13px;color:var(--text3)">Click "Generate Challenge" to begin...</span>
+          </div>
+          <button class="generate-btn" onclick="generateChallenge()">
+            <span>🎲</span> Generate Challenge
+          </button>
+          <div class="challenge-brief-area" id="ch-brief-area">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sky);margin-bottom:10px">Your Brief</div>
+            <div id="ch-brief-text" style="font-size:15px;color:var(--text);line-height:1.75;margin-bottom:20px;font-weight:500"></div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Apply these principles:</div>
+            <div id="ch-req-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px"></div>
+            <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:16px;font-size:12px;color:var(--text2);line-height:1.75">
+              <strong style="color:var(--gold)">How to practice:</strong> Open Figma, Canva, or even pen & paper. Apply the listed principles to the brief above. When done, click "Reveal Expert Approach" to see how a senior designer would approach this specific combination.
+            </div>
+            <button class="reveal-btn" style="margin-top:16px" onclick="revealChallengeAnswer()">👁 Reveal Expert Approach</button>
+            <div id="ch-answer" style="display:none;margin-top:20px;border-top:1px solid var(--border);padding-top:20px">
+              <span class="solution-label">Expert Design Thinking</span>
+              <div id="ch-answer-text" style="font-size:13px;color:var(--text2);line-height:1.85"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <p class="theory-text"><strong>How to use this stage:</strong> You've learned all the principles individually and in combinations. Now it's time to use them intuitively. The goal isn't to think "now I'll apply proximity" — it's to look at a brief and instinctively know what it needs.</p>
+        <div class="theory-rule"><strong>The design audit habit:</strong> After every design you create here, go through all 8 principles one by one and ask: did I apply this? If not, was that a deliberate choice or a mistake? Deliberate omission is fine. Accidental omission is a gap.</div>
+        <p class="theory-text">Professional designers do this audit instinctively — it happens in seconds as they scan their own work. After enough practice, it becomes unconscious competence — the hallmark of a true designer.</p>
+      </div>
+    </div>
+  `;
+}
+
+function initChallenge(screen){
+  // Nothing needed on init
+}
+
+let challengeState={principles:[],briefIndex:0};
+
+function generateChallenge(){
+  // Pick 3-5 random principles
+  const count=3+Math.floor(Math.random()*3);
+  const shuffled=[...PRINCIPLES].sort(()=>Math.random()-0.5);
+  challengeState.principles=shuffled.slice(0,count);
+  challengeState.briefIndex=Math.floor(Math.random()*BRIEFS.length);
+
+  const pillsEl=document.getElementById('ch-pills');
+  pillsEl.innerHTML=challengeState.principles.map((p,i)=>`<span class="ch-pill" style="background:${p.color}22;color:${p.color};border:1px solid ${p.color}44;animation-delay:${i*0.1}s">${p.name}</span>`).join('');
+
+  const briefArea=document.getElementById('ch-brief-area');
+  briefArea.classList.add('show');
+  document.getElementById('ch-brief-text').textContent=BRIEFS[challengeState.briefIndex];
+
+  const reqList=document.getElementById('ch-req-list');
+  reqList.innerHTML=challengeState.principles.map(p=>`
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--card);border-radius:3px;border-left:2px solid ${p.color}">
+      <div style="width:8px;height:8px;background:${p.color};border-radius:50%;flex-shrink:0;margin-top:4px"></div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px">${p.name}</div>
+        <div style="font-size:11px;color:var(--text3)">${p.desc}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Hide previous answer
+  document.getElementById('ch-answer').style.display='none';
+  document.querySelector('#ch-brief-area .reveal-btn').style.display='flex';
+}
+
+function revealChallengeAnswer(){
+  const principles=challengeState.principles;
+  const brief=BRIEFS[challengeState.briefIndex];
+
+  const expertThoughts=`
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--card);border-radius:4px;padding:16px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Step 1 — Read the brief emotionally</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.75">Before touching any tool, ask: "What should the viewer feel?" The brief's tone is your emotional brief. Every design decision must serve that feeling first.</div>
+      </div>
+      ${principles.map(p=>`
+      <div style="background:var(--card);border-radius:4px;padding:16px;border-left:2px solid ${p.color}">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:${p.color};margin-bottom:8px">Applying ${p.name}</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.75">${getExpertTip(p.name,brief)}</div>
+      </div>`).join('')}
+      <div style="background:rgba(29,184,122,0.08);border:1px solid rgba(29,184,122,0.2);border-radius:4px;padding:16px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--mint);margin-bottom:8px">The Senior Designer's Secret</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.75">For this combination, the most important principle is <strong style="color:var(--text)">${principles[0].name}</strong>. Get this right first. The other principles should support it, not compete with it. Start with the most complex principle and build the others around it.</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('ch-answer-text').innerHTML=expertThoughts;
+  document.getElementById('ch-answer').style.display='block';
+  document.querySelector('#ch-brief-area .reveal-btn').style.display='none';
+}
+
+function getExpertTip(principle,brief){
+  const tips={
+    'Balance':'Start by sketching the page as grey blocks before adding any content. Ask: if I blur this, does the visual weight feel stable? For this brief, consider whether a symmetrical or asymmetrical approach better fits the brand\'s personality.',
+    'Contrast':'Identify the ONE most important message. Give it 10× the visual weight of everything else — bigger, bolder, higher contrast. Everything else should step back. If the brief is emotional (wellness, music), let contrast serve mood, not just readability.',
+    'Alignment':'Draw an invisible grid first. Every single element should snap to this grid. For this brief, a left-edge alignment spine will create professionalism. Any breaks from alignment should be intentional and dramatic — not accidental.',
+    'Proximity':'Group your information before placing anything. Write down: what 3–4 "groups" of information exist? What belongs together? Map out the groups on paper. Then ensure each group has tight internal spacing and clear external separation.',
+    'Repetition':'Identify one visual element that will repeat: a color accent, a border, a font-size pairing, a corner treatment. Apply it consistently everywhere. For this brief, the repeating element should carry the emotional signal of the brand.',
+    'Hierarchy':'You have 3 seconds. What must the viewer understand in those 3 seconds? That\'s your Level 1. Make it dramatically different from everything else. Then build your L2 and L3 around it. For this brief, the L1 should communicate the emotional hook first, information second.',
+    'Color Theory':'Start with the brand\'s emotional brief — then find a color that makes you feel that. For this brief, consider: warm vs. cool, saturated vs. muted, light vs. dark. Each choice carries psychological weight. Apply the 60-30-10 rule: dominant bg, secondary surface, accent pop.',
+    'Typography':'The font you choose speaks before anyone reads a word. For this brief\'s tone, ask: does this need a humanist serif (warm, editorial), a geometric sans (clean, modern), or a slab (bold, confident)? Your headline font sets the voice; body font maintains readability. Never fight that.'
+  };
+  return tips[principle]||'Apply this principle thoughtfully to the brief. Think about what the audience needs to feel and how this principle can serve that emotional goal.';
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MOBILE SIDEBAR
+═══════════════════════════════════════════════════════════════════ */
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('mob-open');
+}
+document.addEventListener('click',e=>{
+  const sidebar=document.getElementById('sidebar');
+  if(window.innerWidth<=900 && !sidebar.contains(e.target) && !e.target.classList.contains('mob-toggle')){
+    sidebar.classList.remove('mob-open');
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════════════ */
+buildNav();
+buildCurriculumGrids();
+updateProgress();
+</script>
+</body>
+</html>
